@@ -1,0 +1,134 @@
+{
+  "recordedAt": "2026-11-29T14:02:49.824Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "os": "10.0.26300",
+    "cpu": "AMD Ryzen 5 5500U with Radeon Graphics         ",
+    "browser": "159.0.8154.6"
+  },
+  "seed": 2026,
+  "sampleSize": 1,
+  "durationMs": 16070,
+  "experimentId": "61821e90-f9f3-4c20-97db-46c90e3846dc",
+  "replayId": "f77ac0e7-ddf2-4fec-b268-37f35616430d",
+  "fixedId": "052e403c-c015-465c-b3de-f4ae44b0c4f6",
+  "matrix": [
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t00",
+      "faults": [],
+      "status": "passed",
+      "durationMs": 748,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t01",
+      "faults": [
+        "latency"
+      ],
+      "status": "passed",
+      "durationMs": 1908,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t02",
+      "faults": [
+        "repeat-action"
+      ],
+      "status": "passed",
+      "durationMs": 1328,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t03",
+      "faults": [
+        "disconnect"
+      ],
+      "status": "passed",
+      "durationMs": 454,
+      "snapshot": {
+        "orderCount": 0,
+        "stock": 10,
+        "totalCharged": 0,
+        "completed": false
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t04",
+      "faults": [
+        "api-failure"
+      ],
+      "status": "passed",
+      "durationMs": 462,
+      "snapshot": {
+        "orderCount": 0,
+        "stock": 10,
+        "totalCharged": 0,
+        "completed": false
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t05",
+      "faults": [
+        "latency",
+        "repeat-action"
+      ],
+      "status": "failed",
+      "durationMs": 2605,
+      "snapshot": {
+        "orderCount": 2,
+        "stock": 8,
+        "totalCharged": 4800,
+        "completed": true
+      },
+      "failureSignature": "69a6e1def2ec"
+    }
+  ],
+  "replay": {
+    "signatureMatched": true,
+    "attempts": 1
+  },
+  "verification": {
+    "status": "passed",
+    "orderCount": 1
+  },
+  "checks": [
+    "actual browser matrix",
+    "disconnect interception",
+    "503 interception",
+    "graph selection",
+    "comparison dialog",
+    "signature replay",
+    "fixed replay",
+    "atomic server idempotency",
+    "capture action evidence",
+    "artifact downloads",
+    "sanitized report",
+    "queued cancellation",
+    "in-flight latency cancellation",
+    "archive selection",
+    "mobile graph visibility",
+    "zero UI page errors"
+  ],
+  "limitations": "One sample. No statistical confidence or general causal claim. Fixed variant is preimplemented, not an AI repair."
+}
