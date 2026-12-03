@@ -1,0 +1,65 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "Review and revise requirements/design in Kiro; preserve actual development evidence.": [
+      {
+        "executionId": "6198414d-2fc0-4c25-82f5-2258a2ad63cf",
+        "chatSessionId": "sess_dfd3e965-1c85-4e40-adef-870cba573f1c",
+        "timestamp": 1795969799295
+      },
+      {
+        "executionId": "6198414d-2fc0-4c25-82f5-2258a2ad63cf",
+        "chatSessionId": "sess_dfd3e965-1c85-4e40-adef-870cba573f1c",
+        "timestamp": 1795969965525
+      }
+    ],
+    "Review npm/pnpm reproducibility on an unrestricted machine; stabilize workspace package exports.": [
+      {
+        "executionId": "46adf797-0a00-4f13-a589-31cb39af8145",
+        "chatSessionId": "sess_658d702b-0e5d-4dd6-86c9-641536bbf2e2",
+        "timestamp": 1795969983188
+      }
+    ],
+    "Add normalized invariant, artifact, analysis, and regression migrations without losing stored histories.": [
+      {
+        "executionId": "e449da85-4d5c-41d3-b40b-119cae4e4862",
+        "chatSessionId": "sess_1d0e8f05-1124-40ee-a79e-4fd183ed01cc",
+        "timestamp": 1795970479967
+      },
+      {
+        "executionId": "e449da85-4d5c-41d3-b40b-119cae4e4862",
+        "chatSessionId": "sess_1d0e8f05-1124-40ee-a79e-4fd183ed01cc",
+        "timestamp": 1795970593707
+      },
+      {
+        "executionId": "2e711705-6cf5-41d6-b536-47ef4d85e603",
+        "chatSessionId": "sess_7fba88df-cb37-4e7b-a235-aff8ac6765ff",
+        "timestamp": 1795970654618
+      },
+      {
+        "executionId": "2e711705-6cf5-41d6-b536-47ef4d85e603",
+        "chatSessionId": "sess_7fba88df-cb37-4e7b-a235-aff8ac6765ff",
+        "timestamp": 1795970660815
+      }
+    ],
+    "Run typecheck, lint, unit/property/integration tests, production build, and relevant browser acceptance; fix actual failures.": [
+      {
+        "executionId": "a3b2bad0-f9eb-41d6-877d-18213a737de6",
+        "chatSessionId": "sess_d753c64b-1da7-4610-a951-c39d220cd0bb",
+        "timestamp": 1795970676226
+      },
+      {
+        "executionId": "a3b2bad0-f9eb-41d6-877d-18213a737de6",
+        "chatSessionId": "sess_d753c64b-1da7-4610-a951-c39d220cd0bb",
+        "timestamp": 1795970966500
+      }
+    ],
+    "Update DEVELOPMENT_STATUS.md and KIRO_USAGE.md with real artifact references and limitations.": [
+      {
+        "executionId": "dacb1246-dcb4-4e05-855b-dd0ee946cc4d",
+        "chatSessionId": "sess_b1977b72-f021-4b63-a0aa-9fe9d0dd3680",
+        "timestamp": 1795971015961
+      }
+    ]
+  }
+}

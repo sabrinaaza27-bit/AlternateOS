@@ -1,0 +1,340 @@
+{
+  "recordedAt": "2026-12-02T12:58:04.861Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "os": "10.0.26300",
+    "cpu": "AMD Ryzen 5 5500U with Radeon Graphics         ",
+    "browser": "159.0.8154.6"
+  },
+  "seed": 2026,
+  "sampleSize": 1,
+  "durationMs": 81070,
+  "experimentId": "d05e5b72-8a98-447b-b6bc-94b49cffca34",
+  "replayId": "06a5a247-5942-4336-82c6-726b33e985d5",
+  "fixedId": "51289d4d-f4db-4be8-9603-e3551c4e6450",
+  "analysisId": "97bf1198-99cf-411e-b45c-fa65d749d1ca",
+  "analysis": {
+    "id": "97bf1198-99cf-411e-b45c-fa65d749d1ca",
+    "sourceTimelineId": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05",
+    "sourceExperimentId": "d05e5b72-8a98-447b-b6bc-94b49cffca34",
+    "originalFaults": [
+      "latency",
+      "repeat-action"
+    ],
+    "targetSignature": "69a6e1def2ec",
+    "reducedFaults": [
+      "latency",
+      "repeat-action"
+    ],
+    "removedFaults": [],
+    "attempts": [
+      {
+        "faults": [
+          "latency",
+          "repeat-action"
+        ],
+        "experimentId": "a24c967a-a251-442d-b33e-c9d5e23757dd",
+        "timelineId": "a24c967a-a251-442d-b33e-c9d5e23757dd-t00",
+        "reproduced": true,
+        "observedSignature": "69a6e1def2ec",
+        "outcome": "failed",
+        "strategy": "reproduction"
+      },
+      {
+        "faults": [
+          "latency",
+          "repeat-action"
+        ],
+        "experimentId": "1a06af36-7c42-4f5e-bc3a-83cbff27d4fe",
+        "timelineId": "1a06af36-7c42-4f5e-bc3a-83cbff27d4fe-t00",
+        "reproduced": true,
+        "observedSignature": "69a6e1def2ec",
+        "outcome": "failed",
+        "strategy": "reproduction"
+      },
+      {
+        "faults": [
+          "latency"
+        ],
+        "experimentId": "769b7ed0-fbdf-4cbe-89cc-e8177f06ff0a",
+        "timelineId": "769b7ed0-fbdf-4cbe-89cc-e8177f06ff0a-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "latency"
+        ],
+        "experimentId": "a5cf298d-3c8b-4c2b-b3b9-863865845235",
+        "timelineId": "a5cf298d-3c8b-4c2b-b3b9-863865845235-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "repeat-action"
+        ],
+        "experimentId": "7a816818-15ae-4f30-83c4-13dd6ac595e6",
+        "timelineId": "7a816818-15ae-4f30-83c4-13dd6ac595e6-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "repeat-action"
+        ],
+        "experimentId": "4171f12e-23fe-46ae-bbc3-91af450ecbaa",
+        "timelineId": "4171f12e-23fe-46ae-bbc3-91af450ecbaa-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      }
+    ],
+    "reproductionFraction": 1,
+    "budgetUsed": 6,
+    "budgetLimit": 8,
+    "status": "locally-minimal",
+    "createdAt": "2026-12-02T12:56:59.568Z",
+    "reproductionAttempts": 2,
+    "reproductionSuccesses": 2,
+    "finishedAt": "2026-12-02T12:57:16.674Z"
+  },
+  "healing": {
+    "id": "13364be1-f382-4ce6-94aa-d032af94e33c",
+    "sourceExperimentId": "d05e5b72-8a98-447b-b6bc-94b49cffca34",
+    "targetTimelineIds": [
+      "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05"
+    ],
+    "variant": "fixed",
+    "results": [
+      {
+        "originalTimelineId": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05",
+        "verificationExperimentId": "9290c35e-03a5-4064-a76a-5eda51d71b97",
+        "verificationTimelineId": "9290c35e-03a5-4064-a76a-5eda51d71b97-t00",
+        "originalSignature": "69a6e1def2ec",
+        "verificationSignature": null,
+        "outcome": "resolved",
+        "originalFaults": [
+          "latency",
+          "repeat-action"
+        ],
+        "variant": "fixed"
+      }
+    ],
+    "status": "completed",
+    "createdAt": "2026-12-02T12:57:23.914Z",
+    "resolvedCount": 1,
+    "persistentCount": 0,
+    "inconclusiveCount": 0,
+    "newFailureCount": 0,
+    "finishedAt": "2026-12-02T12:57:26.635Z"
+  },
+  "persistentHealing": {
+    "id": "8872d7f9-8305-4216-a53b-8da5de3d2ce1",
+    "sourceExperimentId": "d05e5b72-8a98-447b-b6bc-94b49cffca34",
+    "targetTimelineIds": [
+      "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05"
+    ],
+    "variant": "vulnerable",
+    "results": [
+      {
+        "originalTimelineId": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05",
+        "verificationExperimentId": "d2b183b3-8efb-4681-b45a-aca4b0322fde",
+        "verificationTimelineId": "d2b183b3-8efb-4681-b45a-aca4b0322fde-t00",
+        "originalSignature": "69a6e1def2ec",
+        "verificationSignature": "69a6e1def2ec",
+        "outcome": "persistent",
+        "originalFaults": [
+          "latency",
+          "repeat-action"
+        ],
+        "variant": "vulnerable"
+      }
+    ],
+    "status": "completed",
+    "createdAt": "2026-12-02T12:57:26.962Z",
+    "resolvedCount": 0,
+    "persistentCount": 1,
+    "inconclusiveCount": 0,
+    "newFailureCount": 0,
+    "finishedAt": "2026-12-02T12:57:30.433Z"
+  },
+  "mcpVerification": {
+    "client": "official SDK / Codex local acceptance; not Kiro",
+    "tools": [
+      "list_projects",
+      "generate_timelines",
+      "create_scenario",
+      "execute_timeline",
+      "get_experiment_status",
+      "get_failed_timelines",
+      "compare_timelines",
+      "analyze_butterfly_effect",
+      "reproduce_bug",
+      "get_failure_report",
+      "verify_fix"
+    ],
+    "protocolErrors": [],
+    "analysisId": "054f6442-fa37-4a9c-823e-2cc015561af8",
+    "healingId": "61ecb0f8-78f8-4fa2-ba84-c434253159ff"
+  },
+  "lifecycleEvents": [
+    "experiment.started",
+    "timeline.running",
+    "timeline.passed",
+    "timeline.failed",
+    "experiment.completed",
+    "analysis.completed",
+    "regression.completed",
+    "timeline.cancelled",
+    "experiment.cancelled",
+    "timeline.inconclusive"
+  ],
+  "workspaceChecks": [
+    "persisted KPI count",
+    "detached desktop inspector",
+    "four console evidence tabs",
+    "console filtering",
+    "inspector close and reopen",
+    "overview bugs reports settings navigation",
+    "no mobile horizontal overflow"
+  ],
+  "matrix": [
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t00",
+      "faults": [],
+      "status": "passed",
+      "durationMs": 1233,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t01",
+      "faults": [
+        "latency"
+      ],
+      "status": "passed",
+      "durationMs": 2263,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t02",
+      "faults": [
+        "repeat-action"
+      ],
+      "status": "passed",
+      "durationMs": 1793,
+      "snapshot": {
+        "orderCount": 1,
+        "stock": 9,
+        "totalCharged": 2400,
+        "completed": true
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t03",
+      "faults": [
+        "disconnect"
+      ],
+      "status": "passed",
+      "durationMs": 1048,
+      "snapshot": {
+        "orderCount": 0,
+        "stock": 10,
+        "totalCharged": 0,
+        "completed": false
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t04",
+      "faults": [
+        "api-failure"
+      ],
+      "status": "passed",
+      "durationMs": 880,
+      "snapshot": {
+        "orderCount": 0,
+        "stock": 10,
+        "totalCharged": 0,
+        "completed": false
+      },
+      "failureSignature": null
+    },
+    {
+      "id": "d05e5b72-8a98-447b-b6bc-94b49cffca34-t05",
+      "faults": [
+        "latency",
+        "repeat-action"
+      ],
+      "status": "failed",
+      "durationMs": 2936,
+      "snapshot": {
+        "orderCount": 2,
+        "stock": 8,
+        "totalCharged": 4800,
+        "completed": true
+      },
+      "failureSignature": "69a6e1def2ec"
+    }
+  ],
+  "replay": {
+    "signatureMatched": true,
+    "attempts": 1
+  },
+  "verification": {
+    "status": "passed",
+    "orderCount": 1
+  },
+  "checks": [
+    "actual browser matrix",
+    "disconnect interception",
+    "503 interception",
+    "graph selection",
+    "comparison dialog",
+    "signature replay",
+    "fixed replay",
+    "atomic server idempotency",
+    "capture action evidence",
+    "artifact downloads",
+    "sanitized report",
+    "queued cancellation",
+    "in-flight latency cancellation",
+    "archive selection",
+    "mobile graph visibility",
+    "zero UI page errors",
+    "per-action state and screenshot references",
+    "earliest semantic divergence",
+    "partition/complement real minimization",
+    "persisted analysis matrix",
+    "investigation graph highlighting",
+    "healing dashboard",
+    "resolved fixed-variant classification",
+    "persistent vulnerable-variant classification",
+    "all eleven MCP tools via SDK",
+    "live lifecycle transitions",
+    "keyboard node selection",
+    "filtered empty state"
+  ],
+  "limitations": "One sample. No statistical confidence or general causal claim. Fixed variant is preimplemented, not an AI repair."
+}

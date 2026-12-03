@@ -1,7 +1,7 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { generate, scenarioHash } from '../../scenario-generator/src/index.ts';
-import { defaultInvariants, type Experiment, type Fault, type RunConfig, type Timeline } from '../../shared-types/src/index.ts';
+import { canonical, generate, scenarioHash, countCombinations } from '../../scenario-generator/src/index.ts';
+import { defaultInvariants, type Experiment, type Fault, type Invariant, type RunConfig, type Timeline } from '../../shared-types/src/index.ts';
 import { Store } from '../../database/src/index.ts';
 import { BrowserRunner } from '../../browser-runner/src/index.ts';
 
@@ -9,14 +9,33 @@ export class Engine extends EventEmitter {
   private controller?: AbortController;
   private activeId?: string;
   constructor(readonly store: Store, readonly runner: BrowserRunner) { super(); }
-  create(config: RunConfig, replay?: { source: Timeline; experiment: Experiment }): Experiment {
+  create(config: RunConfig, replay?: { source: Timeline; experiment: Experiment }, invariants?: Invariant[]): Experiment {
     if (this.activeId) throw new Error('An experiment is already running. Shared fixtures require sequential execution.');
     const id = randomUUID();
     const faults: Fault[][] = replay ? [replay.source.faults] : generate(config);
+    const journey = replay?.experiment.journey ?? this.store.journey();
+
+    // If interventionStepIds is provided, dynamically override which steps are intervention points.
+    const effectiveJourney = config.interventionStepIds
+      ? {
+          ...journey,
+          steps: journey.steps.map(s => ({
+            ...s,
+            interventionPoint: config.interventionStepIds!.includes(s.id),
+          })),
+        }
+      : journey;
+
+    const journeyHash = createHash('sha256').update(canonical(effectiveJourney)).digest('hex');
+    const totalPossibleCombinations = replay ? 1 : countCombinations(config);
+
     const experiment: Experiment = {
-      id, projectId: 'quantumcart', config, journey: replay?.experiment.journey ?? this.store.journey(),
-      invariants: replay?.experiment.invariants ?? defaultInvariants,
+      id, projectId: 'quantumcart', config, journey: effectiveJourney,
+      invariants: replay?.experiment.invariants ?? invariants ?? defaultInvariants,
       status: 'queued', createdAt: new Date().toISOString(), timelines: [], sourceTimelineId: replay?.source.id,
+      journeyHash,
+      totalPossibleCombinations,
+      executedCombinations: faults.length,
     };
     experiment.timelines = faults.map((combination, index) => ({
       id: `${id}-t${index.toString().padStart(2, '0')}`, experimentId: id,
@@ -24,7 +43,7 @@ export class Engine extends EventEmitter {
       faults: combination, seed: config.seed, status: 'queued', durationMs: 0,
       network: [], consoleErrors: [], steps: [], invariants: [], failureSignature: null,
     }));
-    if (faults.some(f => f.length) && !experiment.journey.steps.some(s => s.interventionPoint && s.type === 'click'))
+    if (faults.some(f => f.length) && !effectiveJourney.steps.some(s => s.interventionPoint && s.type === 'click'))
       throw new Error('Fault exploration requires a click action marked as an intervention point.');
     this.store.save(experiment);
     this.activeId = id;
@@ -63,6 +82,7 @@ export class Engine extends EventEmitter {
     }
   }
   cancel(id: string): boolean { if (this.activeId !== id) return false; this.controller?.abort(); return true; }
+  activeTimelineIds(): string[] { return this.activeId ? this.store.get(this.activeId)?.timelines.filter(t => ['running', 'queued'].includes(t.status)).map(t => t.id) ?? [] : []; }
   async close(): Promise<void> {
     this.controller?.abort();
     if (this.activeId) await new Promise<void>(resolve => {

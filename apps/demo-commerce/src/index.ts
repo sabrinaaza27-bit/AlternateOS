@@ -2,6 +2,56 @@ import express from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import type { Server } from 'node:http';
 
+// Synthetic product catalog — static demo data, no external calls.
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  priceCents: number;
+  category: string;
+  stock: number;
+  imageEmoji: string;
+}
+
+const PRODUCT_CATALOG: Product[] = [
+  {
+    id: '001',
+    name: "The Observer's Notebook",
+    description: 'A place to record every possible outcome. 192 pages. One universe at a time.',
+    priceCents: 2400,
+    category: 'Field Equipment',
+    stock: 10,
+    imageEmoji: '▤',
+  },
+  {
+    id: '002',
+    name: 'Probability Compass',
+    description: 'Navigates branching timelines by tracking decision weights. Sealed unit, waterproof to 30 m.',
+    priceCents: 4800,
+    category: 'Navigation',
+    stock: 5,
+    imageEmoji: '◎',
+  },
+  {
+    id: '003',
+    name: 'Entanglement Stylus',
+    description: 'Write in one timeline; the ink appears in both. Pairs with the Observer\'s Notebook.',
+    priceCents: 1200,
+    category: 'Field Equipment',
+    stock: 20,
+    imageEmoji: '✦',
+  },
+  {
+    id: '004',
+    name: 'Causal Debugger Badge',
+    description: 'Enamel pin. Identifies you as a practitioner of counterfactual testing in any timeline.',
+    priceCents: 800,
+    category: 'Accessories',
+    stock: 50,
+    imageEmoji: '◈',
+  },
+];
+
 // Intentionally vulnerable test fixture. Synthetic payments only. Never deploy publicly.
 export function createDemo(port: number, internalToken: string): Promise<Server> {
   const app = express();
@@ -27,6 +77,37 @@ export function createDemo(port: number, internalToken: string): Promise<Server>
     const count = Number(row?.count ?? 0);
     res.json({ orderCount: count, totalCharged: Number(row?.total ?? 0), stock: 10 - count, completed: count > 0 });
   });
+  // Product listing — synthetic catalog, no external calls.
+  app.get('/api/products', (_req, res) => {
+    res.json(PRODUCT_CATALOG.map(p => ({
+      id: p.id,
+      name: p.name,
+      description: p.description,
+      priceCents: p.priceCents,
+      category: p.category,
+      stock: p.stock,
+      imageEmoji: p.imageEmoji,
+    })));
+  });
+
+  // Product detail — returns a single product by id.
+  app.get('/api/products/:id', (req, res) => {
+    const product = PRODUCT_CATALOG.find(p => p.id === req.params.id);
+    if (!product) { res.status(404).json({ error: 'Product not found' }); return; }
+    res.json(product);
+  });
+
+  // Order history — returns real orders from the database for a given session.
+  // The session parameter must pass the same validation as /api/checkout.
+  app.get('/api/orders', (req, res) => {
+    const session: unknown = req.query.session;
+    if (typeof session !== 'string' || !/^[\w-]{1,80}$/.test(session)) {
+      res.status(400).json({ error: 'Invalid session' }); return;
+    }
+    const rows = db.prepare('SELECT id, session, amount FROM orders WHERE session = ? ORDER BY id ASC').all(session) as Array<{ id: number; session: string; amount: number }>;
+    res.json(rows.map(r => ({ orderId: r.id, session: r.session, amount: r.amount })));
+  });
+
   app.post('/api/checkout', (req, res) => {
     const session: unknown = req.body.session;
     if (typeof session !== 'string' || !/^[\w-]{1,80}$/.test(session)) { res.status(400).json({ error: 'Invalid session' }); return; }

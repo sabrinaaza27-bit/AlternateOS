@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "alternateos": {
+      "command": "node",
+      "args": [
+        "C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/tsx/dist/cli.mjs",
+        "C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/apps/mcp-server/src/index.ts"
+      ],
+      "env": { "ALTERNATEOS_API_URL": "http://127.0.0.1:4310" },
+      "disabled": true,
+      "autoApprove": []
+    }
+  }
+}

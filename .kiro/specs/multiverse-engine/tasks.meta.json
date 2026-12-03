@@ -1,0 +1,85 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "Review and revise requirements/design in Kiro; preserve actual development evidence.": [
+      {
+        "executionId": "318bf0ca-ff22-4dd2-807e-8740c89fb19e",
+        "chatSessionId": "sess_24148e6e-fa46-41c7-ab41-abd8f71e2535",
+        "timestamp": 1796099362344
+      },
+      {
+        "executionId": "318bf0ca-ff22-4dd2-807e-8740c89fb19e",
+        "chatSessionId": "sess_24148e6e-fa46-41c7-ab41-abd8f71e2535",
+        "timestamp": 1796099489302
+      }
+    ],
+    "Add intervention-point selection, fixture/version fingerprints, and explicit coverage denominators.": [
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103046329
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103053380
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103272797
+      }
+    ],
+    "Verify cancellation during browser startup, an active route delay, a journey timeout, and queue transitions.": [
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103046473
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103275785
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103451935
+      }
+    ],
+    "Run typecheck, lint, unit/property/integration tests, production build, and relevant browser acceptance; fix actual failures.": [
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103046590
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103454770
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103903368
+      }
+    ],
+    "Update DEVELOPMENT_STATUS.md and KIRO_USAGE.md with real artifact references and limitations.": [
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103046681
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796103909182
+      },
+      {
+        "executionId": "e8da02a4-438f-43b8-a054-bd76a3f02623",
+        "chatSessionId": "sess_3390237e-8a37-4c11-86d6-488926181868",
+        "timestamp": 1796104008140
+      }
+    ]
+  }
+}

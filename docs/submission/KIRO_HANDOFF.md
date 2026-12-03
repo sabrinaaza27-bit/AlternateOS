@@ -1,3 +1,17 @@
+# Remaining genuine Kiro investigation
+
+The previous handoff below is preserved as historical planning. Most listed implementation now exists, from genuine Kiro work plus the later Codex local completion. Do not reimplement completed modules. Current status is in DEVELOPMENT_STATUS.md.
+
+The user reports Kiro credits exhausted (50/50). No Kiro AI agent was invoked during Codex completion. The workspace MCP configuration is prepared but disabled. Its two absolute Node/tsx paths match the SDK-tested entrypoints. Start the loopback API and update paths if the checkout moves before a future genuine session. Official schema: https://kiro.dev/docs/mcp/configuration/ .
+
+Future prompt when credits are available:
+
+> Use the existing AlternateOS MCP connection to inspect the latest QuantumCart failure. Call list_projects, get_experiment_status, get_failed_timelines, compare_timelines, analyze_butterfly_effect, reproduce_bug, and verify_fix as needed. Inspect actual experiment references and preserve exact failure signatures. Explain the observed triggering conditions and the fixed-variant result without claiming formal causality. Do not regenerate specs or duplicate implementations. Append actual Kiro session/tool-exchange references to KIRO_USAGE.md, and only then complete the genuine Kiro investigation task.
+
+SDK/Codex verification is already recorded separately in COMPLETION_ACCEPTANCE.json. It is not a substitute for that genuine investigation. Three literal Kiro review tasks also remain unchecked; technical reviews were completed by Codex without misattribution.
+
+---
+
 # Prioritized Kiro implementation handoff
 
 The Codex vertical slice is executable and has real browser evidence. Open the repository root in Kiro and review AGENTS.md, DEVELOPMENT_STATUS.md, architecture, and the following draft specs. Do not claim Kiro authored the existing Codex work.

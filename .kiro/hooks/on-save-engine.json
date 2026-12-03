@@ -1,0 +1,19 @@
+﻿{
+  "name": "validate-on-engine-save",
+  "description": "Run typecheck and unit tests when engine/invariant source files are saved.",
+  "trigger": {
+    "type": "fileModified",
+    "patterns": [
+      "packages/analysis-engine/src/**/*.ts",
+      "packages/invariant-engine/src/**/*.ts",
+      "packages/core-engine/src/**/*.ts",
+      "packages/scenario-generator/src/**/*.ts",
+      "packages/shared-types/src/**/*.ts"
+    ]
+  },
+  "action": {
+    "type": "runCommand",
+    "command": "npm run typecheck && npx vitest run tests/unit",
+    "workingDirectory": "."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "Review and revise requirements/design in Kiro; preserve actual development evidence.": [
+      {
+        "executionId": "5cb2353e-6d68-4539-a0f5-e58dc762734a",
+        "chatSessionId": "sess_19083c55-71c8-4cfb-a21c-93ec1dc3b74e",
+        "timestamp": 1796099513246
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099542818
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099550282
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099677164
+      }
+    ],
+    "Implement missing functional commerce detail/history views with synthetic data.": [
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099542976
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099681614
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099786180
+      }
+    ],
+    "Verify vulnerable matrix repeatedly and fixed server concurrency/idempotency; never hardcode engine results.": [
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099543095
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099790092
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796100166336
+      }
+    ],
+    "Run typecheck, lint, unit/property/integration tests, production build, and relevant browser acceptance; fix actual failures.": [
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099543212
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796100169591
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796100258964
+      }
+    ],
+    "Update DEVELOPMENT_STATUS.md and KIRO_USAGE.md with real artifact references and limitations.": [
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796099543343
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796100262080
+      },
+      {
+        "executionId": "344d46ba-d9d0-4542-8092-803a38c51d08",
+        "chatSessionId": "sess_8747999a-5c47-4f42-a472-5e22c65cccf9",
+        "timestamp": 1796100413112
+      }
+    ]
+  }
+}

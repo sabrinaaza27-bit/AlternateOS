@@ -28,3 +28,19 @@ export function generate(config: RunConfig): Fault[][] {
   }
   return candidates.slice(0, config.budget);
 }
+
+/** Returns the total number of fault combinations that exist at the configured depth without the budget cap. */
+export function countCombinations(config: RunConfig): number {
+  const faults = [...new Set(config.faults)].sort();
+  let total = 1; // baseline (no faults)
+  for (let depth = 1; depth <= config.depth; depth++) {
+    const count = (start: number, remaining: number): number => {
+      if (remaining === 0) return 1;
+      let n = 0;
+      for (let i = start; i <= faults.length - remaining; i++) n += count(i + 1, remaining - 1);
+      return n;
+    };
+    total += count(0, depth);
+  }
+  return total;
+}

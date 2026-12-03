@@ -1,0 +1,222 @@
+[
+  {
+    "spec": "alternateos-foundation",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "alternateos-foundation",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "alternateos-foundation",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "butterfly-effect-analysis",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "butterfly-effect-analysis",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "butterfly-effect-analysis",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "fault-injection-engine",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "fault-injection-engine",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "fault-injection-engine",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "invariant-engine",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "invariant-engine",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "invariant-engine",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "kiro-mcp-integration",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "kiro-mcp-integration",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "kiro-mcp-integration",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "multiverse-engine",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "multiverse-engine",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "multiverse-engine",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "quantumcart-demo",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "quantumcart-demo",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "quantumcart-demo",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "security-and-isolation",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "security-and-isolation",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "security-and-isolation",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "timeline-comparison",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-comparison",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-comparison",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "timeline-healing",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-healing",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-healing",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  },
+  {
+    "spec": "timeline-visualization",
+    "file": "tasks.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-visualization",
+    "file": "requirements.md",
+    "errors": 0,
+    "warnings": []
+  },
+  {
+    "spec": "timeline-visualization",
+    "file": "design.md",
+    "errors": 0,
+    "warnings": [
+      "design/missing-correctness-properties"
+    ]
+  }
+]

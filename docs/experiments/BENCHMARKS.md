@@ -9,3 +9,8 @@ Sample size is **one acceptance workflow**, with one additional reproduction att
 Counterfactual minimization execution count and intervention reduction are not reported because minimization is not implemented. Pairwise matrix observations alone do not establish a general source-code root cause. Kiro should add a standalone repeated-run evaluator, environment/fixture/version hashes, deduplication counts, explicit coverage denominators, minimization references, and regression summaries after implementing those features.
 
 QuantumCart is an intentionally controlled demonstration; these observations do not automatically generalize to unrelated applications.
+
+
+## Codex local completion sample — 1 December 2026
+
+COMPLETION_ACCEPTANCE.json is the new measured sample; the earlier LAST_ACCEPTANCE.json is retained as historical evidence. The final workflow took 68183 ms on the recorded environment, with 28 acceptance categories. Analysis 79b0f5b1-9a25-4281-a8c6-2c336ffaa2e6 used six executions (two pair reproductions, two latency-only passes, two repeated-action-only passes), yielding a locally minimal observed pair and 2/2 matching confirmations. Fixed healing resolved one recorded failure; vulnerable healing persisted one. SDK client verification invoked all eleven tools and produced additional real analysis/healing references in that JSON. The sample remains one workflow, not a performance/general-reliability benchmark.

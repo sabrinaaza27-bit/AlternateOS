@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-29T14:02:49.824Z",
+  "recordedAt": "2026-12-01T05:44:26.672Z",
   "environment": {
     "node": "v24.21.0",
     "platform": "win32",
@@ -9,16 +9,16 @@
   },
   "seed": 2026,
   "sampleSize": 1,
-  "durationMs": 16070,
-  "experimentId": "61821e90-f9f3-4c20-97db-46c90e3846dc",
-  "replayId": "f77ac0e7-ddf2-4fec-b268-37f35616430d",
-  "fixedId": "052e403c-c015-465c-b3de-f4ae44b0c4f6",
+  "durationMs": 14099,
+  "experimentId": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d",
+  "replayId": "af1dcceb-ff41-4e96-a05e-5ddc6f8b4616",
+  "fixedId": "cb71cf4c-a4c9-432c-8576-fa984a60ff26",
   "matrix": [
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t00",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t00",
       "faults": [],
       "status": "passed",
-      "durationMs": 748,
+      "durationMs": 437,
       "snapshot": {
         "orderCount": 1,
         "stock": 9,
@@ -28,12 +28,12 @@
       "failureSignature": null
     },
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t01",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t01",
       "faults": [
         "latency"
       ],
       "status": "passed",
-      "durationMs": 1908,
+      "durationMs": 1743,
       "snapshot": {
         "orderCount": 1,
         "stock": 9,
@@ -43,12 +43,12 @@
       "failureSignature": null
     },
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t02",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t02",
       "faults": [
         "repeat-action"
       ],
       "status": "passed",
-      "durationMs": 1328,
+      "durationMs": 1125,
       "snapshot": {
         "orderCount": 1,
         "stock": 9,
@@ -58,12 +58,12 @@
       "failureSignature": null
     },
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t03",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t03",
       "faults": [
         "disconnect"
       ],
       "status": "passed",
-      "durationMs": 454,
+      "durationMs": 346,
       "snapshot": {
         "orderCount": 0,
         "stock": 10,
@@ -73,12 +73,12 @@
       "failureSignature": null
     },
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t04",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t04",
       "faults": [
         "api-failure"
       ],
       "status": "passed",
-      "durationMs": 462,
+      "durationMs": 339,
       "snapshot": {
         "orderCount": 0,
         "stock": 10,
@@ -88,13 +88,13 @@
       "failureSignature": null
     },
     {
-      "id": "61821e90-f9f3-4c20-97db-46c90e3846dc-t05",
+      "id": "f4bf4dc5-4e28-4f08-8cb7-24c446a5535d-t05",
       "faults": [
         "latency",
         "repeat-action"
       ],
       "status": "failed",
-      "durationMs": 2605,
+      "durationMs": 2521,
       "snapshot": {
         "orderCount": 2,
         "stock": 8,

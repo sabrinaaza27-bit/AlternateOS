@@ -1,0 +1,15 @@
+﻿{
+  "name": "validate-on-mcp-save",
+  "description": "Run typecheck and MCP tests when MCP server source is saved.",
+  "trigger": {
+    "type": "fileModified",
+    "patterns": [
+      "apps/mcp-server/src/**/*.ts"
+    ]
+  },
+  "action": {
+    "type": "runCommand",
+    "command": "npm run typecheck && npx vitest run tests/integration/mcp.test.ts",
+    "workingDirectory": "."
+  }
+}
