@@ -45,6 +45,7 @@ export class PostgresDatabase {
     const failed=(error:Error)=>{connectionError=error;discard=true;};
     client.on('error',failed);
     try{
+      await client.query('SET search_path TO alternateos, pg_catalog');
       await client.query(context.readOnly?'BEGIN READ ONLY':'BEGIN');
       await client.query("SET LOCAL idle_in_transaction_session_timeout = '10s'");
       const result=await this.transactions.run(context,work);

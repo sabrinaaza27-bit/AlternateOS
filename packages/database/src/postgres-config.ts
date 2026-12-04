@@ -1,9 +1,5 @@
 import type { PoolConfig } from 'pg';
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-
-const providerCa=readFileSync(new URL('../../../supabase/certs/prod-ca-2021.crt',import.meta.url),'utf8');
-if(createHash('sha256').update(providerCa).digest('hex')!=='700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7')throw new Error('The bundled provider CA changed; review its official provenance before updating the pin.');
+import { supabaseCaCertificate as providerCa } from '../../../supabase/certs/index.ts';
 
 /** Server-only PostgreSQL connection. This does not silently replace the local Store. */
 export function supabasePoolConfig(env:NodeJS.ProcessEnv):PoolConfig {
@@ -17,7 +13,8 @@ export function supabasePoolConfig(env:NodeJS.ProcessEnv):PoolConfig {
   const pooler=/^aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com$/.test(url.hostname)&&user.endsWith(`.${ref}`);
   if(!['postgres:','postgresql:'].includes(url.protocol)||(!direct&&!pooler)||url.hash||url.pathname!=='/postgres'||!url.username||!url.password||!['','5432','6543'].includes(url.port))throw new Error('Use the linked Supabase project’s direct or session-pooler PostgreSQL connection string.');
   if(url.searchParams.has('sslmode')&&!['require','verify-ca','verify-full'].includes(url.searchParams.get('sslmode')!))throw new Error('Database TLS verification cannot be disabled.');
+  if(url.searchParams.has('sslrootcert')||url.searchParams.has('sslcert')||url.searchParams.has('sslkey'))throw new Error('Provide TLS certificates through the trusted backend configuration, not a database URL.');
   // Parse fields explicitly: URL sslmode/sslrootcert options must not overwrite strict TLS.
-  return {host:url.hostname,port:Number(url.port||5432),database:'postgres',user,password:decodeURIComponent(url.password),ssl:{rejectUnauthorized:true,ca:env.SUPABASE_CA_CERT||providerCa},max:3,connectionTimeoutMillis:8000,idleTimeoutMillis:10000,statement_timeout:8000,query_timeout:10000,application_name:'alternateos-connection-verification',allowExitOnIdle:true};
+  return {host:url.hostname,port:Number(url.port||5432),database:'postgres',user,password:decodeURIComponent(url.password),ssl:{rejectUnauthorized:true,ca:env.SUPABASE_CA_CERT||providerCa},max:3,connectionTimeoutMillis:8000,idleTimeoutMillis:10000,statement_timeout:8000,query_timeout:10000,options:'-c search_path=alternateos,pg_catalog',application_name:'alternateos-connection-verification',allowExitOnIdle:true};
 }
 

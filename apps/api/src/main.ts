@@ -72,6 +72,7 @@ export async function startServices(options: ServiceOptions = {}) {
   });
   app.use(express.json({ limit: '48kb' }));
   if(serverless)app.use('/api',async(req,res,next)=>{
+    try{
     // Shared atomic windows prevent horizontally scaled instances from resetting admission counters.
     const now=Date.now(),windowStart=Math.floor(now/60000)*60000;
     const category=req.path.startsWith('/auth/')?'auth':['GET','HEAD'].includes(req.method)?'read':'write';
@@ -81,6 +82,7 @@ export async function startServices(options: ServiceOptions = {}) {
     if(row.hits>maximum){res.setHeader('Retry-After',Math.ceil((windowStart+60000-now)/1000));res.status(429).json({error:{code:'RATE_LIMIT',message:'Too many requests. Please try again shortly.'}});return;}
     await store.db.prepare('DELETE FROM rate_limit_windows WHERE window_start<?').run(windowStart-120000);
     next();
+    }catch(error){console.error(JSON.stringify({level:'error',event:'api.admission_failed',kind:error instanceof Error?error.name:'unknown'}));res.status(503).json({error:{code:'SERVICE_UNAVAILABLE',message:'Account service is temporarily unavailable. Check its database and server configuration, then try again.'}});}
   });
   const limits = options.rateLimit ?? { reads: 600, writes: 60, windowMs: 60000 };
   let windowStarted = Date.now(); let reads = 0; let writes = 0;
@@ -239,7 +241,7 @@ export async function startServices(options: ServiceOptions = {}) {
     if (error instanceof z.ZodError) { res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ') } }); return; }
     if (error instanceof Error && (error.message.includes('already running') || error.message.includes('intervention point') || error.message.includes('quota'))) { res.status(409).json({ error: { code: 'EXECUTION_CONFLICT', message: redact(error.message) } }); return; }
     if (error instanceof SyntaxError) { res.status(400).json({ error: { code: 'INVALID_JSON', message: 'Request body must be valid JSON.' } }); return; }
-    console.error(JSON.stringify({ level: 'error', event: 'api.error', kind: error instanceof Error ? error.name : 'unknown' }));
+    console.error(JSON.stringify({ level: 'error', event: 'api.error', kind: error instanceof Error ? error.name : 'unknown',...(error instanceof Error?{cause: redact(error.message).slice(0,240)}:{}) }));
     res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'Internal operation failed. See local server stderr.' } });
   });
   const server = createServer(app);

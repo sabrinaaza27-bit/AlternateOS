@@ -22,6 +22,7 @@
     "mcp": "tsx apps/mcp-server/src/index.ts",
     "targets": "tsx apps/api/src/manage-targets.ts",
     "build:vercel": "vite build --config apps/web/vite.config.ts --mode vercel-preview",
+    "build:vercel:api": "esbuild apps/api/src/public-runtime.ts --bundle --platform=node --format=esm --packages=external --outfile=api/dist/index.js",
     "test:e2e:landing": "tsx tests/e2e/landing-acceptance.ts",
     "supabase:check": "tsx apps/api/src/check-supabase.ts",
     "artifacts:retain": "tsx apps/api/src/retain-artifacts.ts"
@@ -33,28 +34,30 @@
     "gsap": "3.15.1",
     "lenis": "1.3.30",
     "lucide-react": "1.84.0",
+    "pg": "8.23.1",
     "playwright": "1.65.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "ws": "8.23.1",
-    "zod": "4.6.7",
-    "pg": "8.23.1"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/express": "5.0.6",
     "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/ws": "8.18.2",
+    "@vercel/node": "^5.5.17",
     "@vitejs/plugin-react": "6.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "10.16.0",
     "fast-check": "4.11.0",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vite": "8.4.0",
-    "vitest": "5.1.2",
-    "@types/pg": "8.23.1"
+    "vitest": "5.1.2"
   }
 }

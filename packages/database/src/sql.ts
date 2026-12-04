@@ -54,6 +54,7 @@ export function postgresStatement(source:string):string{
   if(/\bINSERT OR IGNORE INTO\b/i.test(source))sql=sql.replace(/;?\s*$/,' ON CONFLICT DO NOTHING');
   sql=sql.replace(/\bcount\(\*\)/gi,'count(*)::int').replace(/json_extract\((\w+),\s*'\$\.([a-zA-Z_]+)'\)/g,"($1::jsonb->>'$2')");
   sql=sql.replace(/\b(FROM|JOIN|INTO|UPDATE)\s+([a-z_]+)/gi,(full,keyword:string,table:string)=>tables.has(table)?`${keyword} alternateos.${table}`:full);
+  sql=sql.replace(/INSERT INTO alternateos\.migrations VALUES/gi,'INSERT INTO alternateos.migrations(version) VALUES');
   const columns:Record<string,string>={journeys:'id,project_id,document',environments:'id,project_id,document',target_authorizations:'id,owner_id,origin,document'};
   sql=sql.replace(/INSERT INTO alternateos\.(journeys|environments|target_authorizations) VALUES/gi,(_,table:string)=>`INSERT INTO alternateos.${table}(${columns[table]}) VALUES`);
   sql=sql.replace(/\browid\b/g,'_ordinal');

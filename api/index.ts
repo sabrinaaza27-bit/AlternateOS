@@ -1,15 +1,32 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { startServices } from '../apps/api/src/main.ts';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-// Reuse the existing Express routes and ownership checks. No second backend or ephemeral SQLite.
-let services:ReturnType<typeof startServices>|undefined;
-export default async function handler(req:IncomingMessage,res:ServerResponse){
+type ExpressApplication = (req: VercelRequest, res: VercelResponse) => void;
+type RuntimeModule = {
+  assertPublicRuntime(env: NodeJS.ProcessEnv): void;
+  startServices(options: { serverless: boolean; listen: boolean; fixture: boolean; database: 'postgres'; dataRoot: string }): Promise<{ app: ExpressApplication }>;
+};
+
+let app: ExpressApplication | undefined;
+let startup: Promise<ExpressApplication> | undefined;
+async function getApp(){
+  if(app)return app;
+  startup??=(async()=>{
+    // Import the generated bundle at runtime so Vercel does not try to trace workspace TS files outside /api.
+    const runtimePath = './dist/index.js';
+    const runtime = await import(runtimePath) as unknown as RuntimeModule;
+    runtime.assertPublicRuntime(process.env);
+    app=(await runtime.startServices({serverless:true,listen:false,fixture:false,database:'postgres',dataRoot:'/tmp/alternateos'})).app;
+    return app;
+  })().catch(error=>{startup=undefined;throw error;});
+  return startup;
+}
+export default async function handler(req:VercelRequest,res:VercelResponse){
   try{
-    services??=startServices({serverless:true,listen:false,fixture:false,database:'postgres',dataRoot:'/tmp/alternateos'}).catch(error=>{services=undefined;throw error;});
-    const {app}=await services;
-    app(req,res);
-  }catch{
-    res.statusCode=503;res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');
-    res.end(JSON.stringify({error:{code:'SERVICE_UNAVAILABLE',message:'The application service is not configured. Please contact the owner.'}}));
+    res.setHeader('Content-Type','application/json');
+    const server=await getApp();
+    return server(req as never,res as never);
+  }catch(error){
+    console.error(JSON.stringify({level:'error',event:'api.startup_failed',kind:error instanceof Error?error.name:'unknown'}));
+    return res.status(503).json({error:{code:'SERVICE_UNAVAILABLE',message:'Account service is unavailable. Check its database and server configuration, then try again.'}});
   }
 }
