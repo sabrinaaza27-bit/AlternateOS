@@ -99,7 +99,7 @@ function makeInstantRunner(timelineStatus: 'passed' | 'failed' | 'inconclusive' 
 function waitForExperimentEnd(engine: Engine, id: string): Promise<Experiment> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Timeout waiting for experiment end')), 5000);
-    engine.on('update', (event: { type: string; experimentId: string }) => {
+    engine.on('update', async (event: { type: string; experimentId: string }) => {
       if (event.experimentId !== id) return;
       if (
         event.type === 'experiment.cancelled' ||
@@ -107,7 +107,7 @@ function waitForExperimentEnd(engine: Engine, id: string): Promise<Experiment> {
         event.type === 'experiment.error'
       ) {
         clearTimeout(timer);
-        resolve(engine.store.get(id)!);
+        resolve((await engine.store.get(id))!);
       }
     });
   });
@@ -123,11 +123,11 @@ describe('Engine cancellation — during browser startup', () => {
     const store = makeStore();
     const engine = new Engine(store as never, runner as never);
 
-    const experiment = engine.create(runSchema.parse({ budget: 3, depth: 1 }));
+    const experiment = (await engine.create(runSchema.parse({ budget: 3, depth: 1 })));
     const endPromise = waitForExperimentEnd(engine, experiment.id);
 
     // Cancel immediately while start() is still pending.
-    const cancelled = engine.cancel(experiment.id);
+    const cancelled = (await engine.cancel(experiment.id));
     expect(cancelled).toBe(true);
 
     // Unblock start() — the engine will observe the abort signal next.
@@ -149,11 +149,11 @@ describe('Engine cancellation — during browser startup', () => {
     const store = makeStore();
     const engine = new Engine(store as never, runner as never);
 
-    const experiment = engine.create(runSchema.parse({ budget: 1, depth: 0 }));
+    const experiment = (await engine.create(runSchema.parse({ budget: 1, depth: 0 })));
     await waitForExperimentEnd(engine, experiment.id);
 
-    expect(engine.cancel(experiment.id)).toBe(false);
-    expect(engine.cancel('non-existent-id')).toBe(false);
+    expect((await engine.cancel(experiment.id))).toBe(false);
+    expect((await engine.cancel('non-existent-id'))).toBe(false);
   });
 });
 
@@ -164,7 +164,7 @@ describe('Engine cancellation — during active route delay (execute() in progre
     const engine = new Engine(store as never, runner as never);
 
     // budget=3, depth=1 → 3 timelines: baseline + 2 single-fault.
-    const experiment = engine.create(runSchema.parse({ budget: 3, depth: 1 }));
+    const experiment = (await engine.create(runSchema.parse({ budget: 3, depth: 1 })));
     const endPromise = waitForExperimentEnd(engine, experiment.id);
 
     // Wait until the first timeline transitions to 'running'.
@@ -175,7 +175,7 @@ describe('Engine cancellation — during active route delay (execute() in progre
     });
 
     // Cancel while the first timeline is in-flight.
-    expect(engine.cancel(experiment.id)).toBe(true);
+    expect((await engine.cancel(experiment.id))).toBe(true);
 
     // The in-flight execute() will resolve via the abort handler; we don't need to call resolveExecute.
     void resolveExecute; // keep reference alive but it's not needed here.
@@ -233,7 +233,7 @@ describe('Engine cancellation — 90-second wall-clock timeout', () => {
         }
       });
 
-      engine.create(runSchema.parse({ budget: 3, depth: 1 }));
+      (await engine.create(runSchema.parse({ budget: 3, depth: 1 })));
 
       // Let async startup complete (start() and the first execute() call enter).
       await vi.waitFor(() => expect(abortRef).toBeDefined(), { timeout: 500 });
@@ -297,13 +297,13 @@ describe('Engine cancellation — queue transitions guarantee', () => {
     const store = makeStore();
     const engine = new Engine(store as never, runner as never);
 
-    const experiment = engine.create(runSchema.parse({ budget: 4, depth: 1 }));
+    const experiment = (await engine.create(runSchema.parse({ budget: 4, depth: 1 })));
     const endPromise = waitForExperimentEnd(engine, experiment.id);
 
     // Wait until execute() is called for the second time.
     await vi.waitFor(() => expect(callCount).toBeGreaterThanOrEqual(2), { timeout: 2000 });
 
-    engine.cancel(experiment.id);
+    (await engine.cancel(experiment.id));
     if (cancelFn) cancelFn();
 
     const finalExp = await endPromise;
@@ -319,13 +319,13 @@ describe('Engine cancellation — queue transitions guarantee', () => {
     const store = makeStore();
     const engine = new Engine(store as never, runner as never);
 
-    const experiment = engine.create(runSchema.parse({ budget: 2, depth: 0 }));
+    const experiment = (await engine.create(runSchema.parse({ budget: 2, depth: 0 })));
     const finalExp = await waitForExperimentEnd(engine, experiment.id);
 
     // Should have completed normally.
     expect(finalExp.status).toBe('completed');
     // Attempting to cancel an already-finished experiment returns false.
-    expect(engine.cancel(experiment.id)).toBe(false);
+    expect((await engine.cancel(experiment.id))).toBe(false);
     // Statuses are still from the normal run.
     for (const tl of finalExp.timelines) {
       expect(tl.status).toBe('passed');

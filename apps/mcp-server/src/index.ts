@@ -1,4 +1,4 @@
-﻿/**
+/**
  * AlternateOS MCP Server
  *
  * Official @modelcontextprotocol/sdk stdio transport.
@@ -20,8 +20,12 @@ import {
 import { z } from 'zod';
 import { loopbackOrigin } from '../../../packages/browser-runner/src/security.ts';
 import { compareTimelines } from '../../../packages/analysis-engine/src/comparison.ts';
-import type { Timeline } from '../../../packages/shared-types/src/index.ts';
+import { journeySchema, runSchema, type Experiment } from '../../../packages/shared-types/src/index.ts';
+import { browserRuleSchema } from '../../../packages/shared-types/src/product.ts';
 
+const AUTH_HEADERS: Record<string,string> = { ...(process.env.ALTERNATEOS_MCP_TOKEN ? {Authorization:`Bearer ${process.env.ALTERNATEOS_MCP_TOKEN}`} : {}), ...(process.env.ALTERNATEOS_PROJECT_ID ? {'X-AlternateOS-Project':process.env.ALTERNATEOS_PROJECT_ID} : {}), ...(process.env.ALTERNATEOS_SCENARIO_ID ? {'X-AlternateOS-Scenario':process.env.ALTERNATEOS_SCENARIO_ID} : {}) };
+const PRODUCT = Boolean(process.env.ALTERNATEOS_MCP_TOKEN);
+const PROJECT_ID = process.env.ALTERNATEOS_PROJECT_ID ? z.string().uuid().parse(process.env.ALTERNATEOS_PROJECT_ID) : undefined;
 const API_BASE = loopbackOrigin(process.env['ALTERNATEOS_API_URL'] ?? 'http://127.0.0.1:4310');
 
 /** Fetch from the AlternateOS loopback API with Host enforcement. */
@@ -36,6 +40,7 @@ async function api(path: string, init?: RequestInit): Promise<unknown> {
     redirect: 'error',
     signal: AbortSignal.timeout(125000),
     headers: {
+      ...AUTH_HEADERS,
       'Content-Type': 'application/json',
       Host: host,
       ...(init?.headers as Record<string, string> | undefined),
@@ -57,15 +62,18 @@ function json(value: unknown): CallToolResult {
 
 const listProjectsInput = z.object({}).strict();
 const createScenarioInput = z.object({
+  name:z.string().min(1).max(80).optional(),description:z.string().max(1000).optional(),environmentId:z.string().uuid().optional(),journey:journeySchema.optional(),rules:z.array(browserRuleSchema).max(20).optional(),
   seed: z.number().int().min(0).max(2147483647).optional(),
   budget: z.number().int().min(1).max(12).optional(),
   depth: z.number().int().min(0).max(2).optional(),
   faults: z.array(z.enum(['latency', 'repeat-action', 'disconnect', 'api-failure'])).max(4).optional(),
   variant: z.enum(['vulnerable', 'fixed']).optional(),
 }).strict();
+const executeInput=z.object({experimentId:z.string().uuid().optional(),config:runSchema.optional()}).strict();
 const experimentIdInput = z.object({ experimentId: z.string().uuid() }).strict();
 const compareTimelinesInput = z.object({
   experimentId: z.string().uuid(),
+  comparisonExperimentId:z.string().uuid().optional(),
   timelineIdA: z.string().max(90),
   timelineIdB: z.string().max(90),
 }).strict();
@@ -79,12 +87,14 @@ const reproduceBugInput = z.object({
   experimentId: z.string().uuid(),
   timelineId: z.string().max(90),
   variant: z.enum(['vulnerable', 'fixed']).optional(),
+  environmentId:z.string().uuid().optional(),
 }).strict();
 const getFailureReportInput = z.object({ timelineId: z.string().max(90) }).strict();
 const verifyFixInput = z.object({
   experimentId: z.string().uuid(),
   timelineIds: z.array(z.string().max(90)).min(1).max(12),
   variant: z.enum(['vulnerable', 'fixed']).optional(),
+  environmentId:z.string().uuid().optional(),
 }).strict();
 
 // ---- MCP Server definition ----
@@ -225,7 +235,14 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
         additionalProperties: false,
       },
     },
-  ],
+  ].map(tool=>{
+    if(!PRODUCT)return tool;
+    const schemas:Record<string,z.ZodType>={create_scenario:createScenarioInput,execute_timeline:executeInput,compare_timelines:compareTimelinesInput,reproduce_bug:reproduceBugInput,verify_fix:verifyFixInput};
+    const schema=schemas[tool.name];if(!schema)return tool;
+    const description=tool.name==='create_scenario'?'Save a structured scenario for the configured authorized project. Requires name, environmentId, journey and rules.':tool.name==='execute_timeline'?'Execute the selected saved scenario with optional bounded config, or inspect an existing experimentId.':tool.name==='verify_fix'?'Verify original fault sets against an authorized environmentId in the same project.':tool.description;
+    const jsonSchema=z.toJSONSchema(schema);
+    return {...tool,description,inputSchema:{...jsonSchema,type:'object' as const,properties:jsonSchema.properties??{},additionalProperties:false}};
+  }),
 }));
 
 server.setRequestHandler(CallToolRequestSchema, async request => {
@@ -234,28 +251,30 @@ server.setRequestHandler(CallToolRequestSchema, async request => {
   switch (name) {
     case 'list_projects': {
       listProjectsInput.parse(args ?? {});
-      return json(await api('/api/project'));
+      return json(await api(process.env.ALTERNATEOS_MCP_TOKEN?'/api/projects':'/api/project'));
     }
 
     case 'create_scenario': {
       const params = createScenarioInput.parse(args ?? {});
-      return json(await api('/api/experiments', {
-        method: 'POST',
-        body: JSON.stringify(params),
-      }));
+      if(PRODUCT){if(!PROJECT_ID)throw new Error('Configure ALTERNATEOS_PROJECT_ID.');const {name,description,environmentId,journey,rules,...config}=params;return json(await api(`/api/projects/${PROJECT_ID}/scenarios`,{method:'POST',body:JSON.stringify({name,description,environmentId,journey,rules,config:runSchema.parse(config)})}));}
+      return json(await api('/api/experiments', {method:'POST',body:JSON.stringify(params)}));
     }
 
     case 'generate_timelines': {
       const params = createScenarioInput.parse(args ?? {});
       const { generate } = await import('../../../packages/scenario-generator/src/index.ts');
       const { runSchema } = await import('../../../packages/shared-types/src/index.ts');
-      const config = runSchema.parse(params);
+      const project = PRODUCT ? await api('/api/project') as {scenario?:{config:unknown}} : undefined;
+      const config = runSchema.parse({...project?.scenario?.config as object,...params});
       return json({ timelines: generate(config), config });
     }
 
     case 'execute_timeline': {
-      const { experimentId } = experimentIdInput.parse(args ?? {});
-      return json(await api(`/api/experiments/${experimentId}`));
+      const input=executeInput.parse(args??{});
+      if(input.experimentId)return json(await api(`/api/experiments/${input.experimentId}`));
+      if(!PRODUCT)throw new Error('experimentId is required for the internal fixture client.');
+      const selected=await api('/api/project') as {scenario?:{config:unknown}};
+      return json(await api('/api/experiments',{method:'POST',body:JSON.stringify(input.config??selected.scenario?.config??{})}));
     }
 
     case 'get_experiment_status': {
@@ -271,11 +290,13 @@ server.setRequestHandler(CallToolRequestSchema, async request => {
     }
 
     case 'compare_timelines': {
-      const { experimentId, timelineIdA, timelineIdB } = compareTimelinesInput.parse(args ?? {});
-      const experiment = await api(`/api/experiments/${experimentId}`) as { timelines?: Timeline[] };
+      const { experimentId, timelineIdA, timelineIdB, comparisonExperimentId } = compareTimelinesInput.parse(args ?? {});
+      const experiment = await api(`/api/experiments/${experimentId}`) as Experiment;
+      const comparison = comparisonExperimentId ? await api(`/api/experiments/${comparisonExperimentId}`) as Experiment : experiment;
+      if(comparison.projectId!==experiment.projectId||comparison.journeyHash!==experiment.journeyHash||JSON.stringify(comparison.browserRules??comparison.invariants)!==JSON.stringify(experiment.browserRules??experiment.invariants))throw new Error('Timelines have incompatible projects, journeys, or invariant definitions.');
       const timelines = experiment.timelines ?? [];
       const a = timelines.find(t => t.id === timelineIdA);
-      const b = timelines.find(t => t.id === timelineIdB);
+      const b = comparison.timelines.find(t => t.id === timelineIdB);
       if (!a || !b) throw new Error('One or both timeline IDs not found in the experiment.');
       return json({ timelineA: a, timelineB: b, comparison: compareTimelines(a, b) });
     }
@@ -296,6 +317,7 @@ server.setRequestHandler(CallToolRequestSchema, async request => {
           experimentId: params.experimentId,
           timelineId: params.timelineId,
           variant: params.variant ?? 'vulnerable',
+          ...(params.environmentId?{environmentId:params.environmentId}:{}),
         }),
       }));
     }
@@ -304,7 +326,7 @@ server.setRequestHandler(CallToolRequestSchema, async request => {
       const { timelineId } = getFailureReportInput.parse(args ?? {});
       const host = new URL(API_BASE).host;
       if (!/^[a-f0-9-]{36}-t\d{2}$/.test(timelineId)) throw new Error('Invalid timeline reference.');
-      const response = await fetch(`${API_BASE}/api/reports/${timelineId}`, { headers: { Host: host }, redirect: 'error', signal: AbortSignal.timeout(10000) });
+      const response = await fetch(`${API_BASE}/api/reports/${timelineId}`, { headers: { Host: host,...AUTH_HEADERS }, redirect: 'error', signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error(`Report not found: ${response.status}`);
       const text = await response.text();
       return { content: [{ type: 'text', text }] };
@@ -318,6 +340,7 @@ server.setRequestHandler(CallToolRequestSchema, async request => {
           experimentId: params.experimentId,
           timelineIds: params.timelineIds,
           variant: params.variant ?? 'fixed',
+          ...(params.environmentId?{environmentId:params.environmentId}:{}),
         }),
       }));
     }

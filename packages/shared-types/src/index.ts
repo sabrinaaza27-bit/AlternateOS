@@ -1,4 +1,5 @@
-﻿import { z } from 'zod';
+import { z } from 'zod';
+import type { BrowserRule, BrowserState, Environment } from './product.ts';
 
 export const faultSchema = z.enum(['latency', 'repeat-action', 'disconnect', 'api-failure']);
 export type Fault = z.infer<typeof faultSchema>;
@@ -23,15 +24,19 @@ export const faultDefinitions: FaultDefinition[] = [
 
 export const stepSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]{0,39}$/),
-  type: z.enum(['navigate', 'click', 'fill', 'wait', 'verify-text', 'capture']),
+  type: z.enum(['navigate', 'click', 'fill', 'select', 'submit', 'wait', 'verify-text', 'capture']),
+  locatorMode: z.enum(['testId', 'css']).optional(),
+  secretRef: z.string().regex(/^[A-Z][A-Z0-9_]{0,50}$/).optional(),
   target: z.string().max(160).optional(),
   value: z.string().max(300).optional(),
   timeout: z.number().int().min(100).max(5000).default(3000),
   interventionPoint: z.boolean().default(false),
 }).strict().superRefine((s, ctx) => {
-  if (['click', 'fill', 'wait', 'verify-text'].includes(s.type) && !s.target)
+  if(s.type==='navigate'&&s.value&&/[?&](?:password|token|secret|authorization|api[_-]?key)=/i.test(s.value))ctx.addIssue({code:'custom',message:'Sensitive credentials cannot be stored in navigation URLs.'});
+  if(s.type==='fill'&&!s.secretRef&&/password|secret|token|credit.?card|cc-number|cc-csc/i.test(s.target??''))ctx.addIssue({code:'custom',message:'Use an approved secret reference for sensitive inputs.'});
+  if (['click', 'fill', 'select', 'submit', 'wait', 'verify-text'].includes(s.type) && !s.target)
     ctx.addIssue({ code: 'custom', message: 'This action requires a data-testid target.' });
-  if (['fill', 'verify-text'].includes(s.type) && s.value === undefined)
+  if (['fill', 'select', 'verify-text'].includes(s.type) && s.value === undefined && !s.secretRef)
     ctx.addIssue({ code: 'custom', message: 'This action requires a value.' });
 });
 export const journeySchema = z.object({
@@ -70,23 +75,28 @@ export const runSchema = z.object({
   faults: z.array(faultSchema).max(4).default(['latency', 'repeat-action', 'disconnect', 'api-failure']),
   variant: z.enum(['vulnerable', 'fixed']).default('vulnerable'),
   interventionStepIds: z.array(z.string().regex(/^[a-z][a-z0-9-]{0,39}$/)).optional(),
+  faultTarget: z.string().regex(/^\/(?!\/)[^?#]*$/).max(160).optional(),
+  latencyMs: z.number().int().min(0).max(3000).optional(),
+  repeatDelayMs: z.number().int().min(0).max(1000).optional(),
 }).strict();
 export type RunConfig = z.infer<typeof runSchema>;
 
 export const snapshotSchema = z.object({ orderCount: z.number(), stock: z.number(), totalCharged: z.number(), completed: z.boolean() });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 
-export interface InvariantResult { id: string; name: string; status: 'PASS' | 'FAIL' | 'UNKNOWN' | 'ERROR'; expected?: number | boolean; observed?: number | boolean; severity: string }
+export interface InvariantResult { id: string; name: string; status: 'PASS' | 'FAIL' | 'UNKNOWN' | 'ERROR'; expected?: number | boolean | string; observed?: number | boolean | string | null; severity: string }
 export interface NetworkEvent { method: string; path: string; status: number | null; durationMs: number; error?: string; actionId?: string }
-export interface ExecutionStep { actionId: string; type: string; status: 'PASS' | 'ERROR'; durationMs: number; observation?: string; snapshot?: Snapshot; screenshot?: string; evidenceError?: string }
+export interface ExecutionStep { actionId: string; type: string; status: 'PASS' | 'ERROR'; durationMs: number; observation?: string; snapshot?: Snapshot; browserState?: BrowserState; screenshot?: string; evidenceError?: string }
 export interface Timeline {
   id: string; experimentId: string; parentTimelineId: string | null; scenarioHash: string;
   faults: Fault[]; seed: number; status: 'queued' | 'running' | 'passed' | 'failed' | 'inconclusive' | 'cancelled';
   durationMs: number; snapshot?: Snapshot; network: NetworkEvent[]; consoleErrors: string[];
   steps: ExecutionStep[]; invariants: InvariantResult[]; failureSignature: string | null;
   screenshot?: string; trace?: string; error?: string;
+  browserState?: BrowserState;
 }
 export interface Experiment {
+  ownerId?: string; scenarioId?: string; environment?: Environment; browserRules?: BrowserRule[];
   id: string; projectId: string; config: RunConfig; journey: Journey; invariants: Invariant[];
   status: 'queued' | 'running' | 'completed' | 'cancelled' | 'error';
   createdAt: string; finishedAt?: string; timelines: Timeline[]; sourceTimelineId?: string;
@@ -200,6 +210,7 @@ export interface RegressionResult {
 }
 
 export interface HealingSession {
+  environment?: Environment;
   id: string;
   sourceExperimentId: string;
   targetTimelineIds: string[];

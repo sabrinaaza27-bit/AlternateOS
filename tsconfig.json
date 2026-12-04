@@ -16,5 +16,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["apps", "packages", "tests", "vitest.config.ts"]
+  "include": ["api", "apps", "packages", "tests", "vitest.config.ts"]
 }

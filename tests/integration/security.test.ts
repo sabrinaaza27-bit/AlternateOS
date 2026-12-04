@@ -28,7 +28,7 @@ describe('resource and authorization boundaries', () => {
   });
   it('rate limits mutations and rejects forged Hosts and origins before execution', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'alternateos-rate-limit-'));
-    const services = await startServices({ port: 25500, demoPort: 25501, dataRoot: directory, rateLimit: { reads: 10, writes: 2, windowMs: 60000 } });
+    const services = await startServices({ fixture: true, port: 25500, demoPort: 25501, dataRoot: directory, rateLimit: { reads: 10, writes: 2, windowMs: 60000 } });
     try {
       const forgedHostStatus = await new Promise<number | undefined>((resolve, reject) => {
         const req = request(`${services.origin}/api/health`, { headers: { Host: 'evil.example' } }, response => { response.resume(); resolve(response.statusCode); });
@@ -38,7 +38,7 @@ describe('resource and authorization boundaries', () => {
       expect((await fetch(`${services.origin}/api/health`, { headers: { Origin: 'null' } })).status).toBe(403);
       for (let i = 0; i < 2; i++) expect((await fetch(`${services.origin}/api/experiments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"targetUrl":"http://169.254.169.254"}' })).status).toBe(400);
       const blocked = await fetch(`${services.origin}/api/experiments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      expect(blocked.status).toBe(429); expect(blocked.headers.get('Retry-After')).toBeTruthy(); expect(services.store.list()).toHaveLength(0);
+      expect(blocked.status).toBe(429); expect(blocked.headers.get('Retry-After')).toBeTruthy(); expect((await services.store.list())).toHaveLength(0);
     } finally { await services.close(); await rm(directory, { recursive: true, force: true }); }
   });
 });

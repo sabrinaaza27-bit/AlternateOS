@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04",
+  "unchanged": true,
+  "files": {
+    ".kiro/specs/alternateos-foundation/tasks.meta.json": {
+      "expected": "b2d558e3e8155371bba3e43fd114588f8ce09bb679044b08611dc539401499dc",
+      "actual": "b2d558e3e8155371bba3e43fd114588f8ce09bb679044b08611dc539401499dc"
+    },
+    ".kiro/specs/invariant-engine/tasks.meta.json": {
+      "expected": "6d00a5c0e789a1356b69253bbd41b8145e7174c8375d75659063cb28f502e0f2",
+      "actual": "6d00a5c0e789a1356b69253bbd41b8145e7174c8375d75659063cb28f502e0f2"
+    },
+    ".kiro/specs/multiverse-engine/tasks.meta.json": {
+      "expected": "f4f295ef8d8b211f54b778034a69fb5ad30f7490fd23ff8c9556e4b55d23b5a6",
+      "actual": "f4f295ef8d8b211f54b778034a69fb5ad30f7490fd23ff8c9556e4b55d23b5a6"
+    },
+    ".kiro/specs/quantumcart-demo/tasks.meta.json": {
+      "expected": "936573353a0ef06e8457ec42912e653ee19d2c524badd383d302117048490f62",
+      "actual": "936573353a0ef06e8457ec42912e653ee19d2c524badd383d302117048490f62"
+    },
+    ".kiro/specs/timeline-healing/tasks.meta.json": {
+      "expected": "1ef3ab9474864f0aee5af0d0a4bdbc22f3ae2a4c82c8e7837d878717e95a8d39",
+      "actual": "1ef3ab9474864f0aee5af0d0a4bdbc22f3ae2a4c82c8e7837d878717e95a8d39"
+    }
+  }
+}

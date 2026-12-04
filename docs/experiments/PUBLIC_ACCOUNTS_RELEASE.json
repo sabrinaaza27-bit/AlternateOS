@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-04T18:14:06.489955+00:00",
+  "contributor": "Codex",
+  "newTestsRun": false,
+  "reason": "Owner explicitly requested skipping new tests to conserve limits.",
+  "githubIdentity": "sabrinaaza27-bit",
+  "supabaseMigration": "20261204180239_public_accounts_and_limits",
+  "supabaseMigrationApplied": true,
+  "vercel": {
+    "deploymentId": "dpl_6Wu12cS1TuHz1KCeK6KhxSq35gRa",
+    "url": "https://alternate-os.vercel.app",
+    "uniqueUrl": "https://alternate-qidwemua3-sagabeger4-7347.vercel.app",
+    "state": "READY",
+    "scope": "Landing and existing Express account/project API; browser execution disabled",
+    "protection": "vercel_authentication",
+    "configuredServerVariableNames": [
+      "SUPABASE_PROJECT_REF",
+      "SUPABASE_DATABASE_URL",
+      "ALTERNATEOS_MASTER_KEY",
+      "ALTERNATEOS_PUBLIC_ORIGIN",
+      "ALTERNATEOS_DATABASE"
+    ],
+    "earlierAttempt": {
+      "state": "ERROR",
+      "reason": "Function builder selected stale pnpm lockfile; corrected npm release configuration and redeployed successfully"
+    }
+  },
+  "verification": "Provider build/deployment READY only. No new typecheck, lint, tests, browser acceptance or remote account/database runtime verification.",
+  "pending": [
+    "Isolated Chromium worker and distributed durable jobs",
+    "Owner Google/GitHub application OAuth credentials",
+    "Private Storage bucket/service credential activation and scheduled retention",
+    "Complete public browser acceptance",
+    "Vercel access-protection decision",
+    "Genuine Kiro MCP investigation"
+  ],
+  "kiroMetadataChanged": false,
+  "kiroAiInvoked": false,
+  "newPaidSubscription": false
+}

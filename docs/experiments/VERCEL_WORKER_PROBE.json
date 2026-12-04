@@ -1,0 +1,24 @@
+{
+  "recordedDate": "2026-12-05",
+  "scope": "infrastructure-probe-only",
+  "sessionId": "sbx_jzzsL0XoDf4Xess672Xbk5kx52VW",
+  "image": "vercel/sandbox/universal@sha256:91bde482027eb4cad4c8ffb262549d6ebec9967ed35a6e73b7614a20d335e4be",
+  "resources": {
+    "vcpus": 1,
+    "memoryMb": 2048
+  },
+  "networkPolicy": "deny-all",
+  "persistent": false,
+  "exposedRoutes": 0,
+  "timeoutMs": 120000,
+  "actualResults": {
+    "node": "v24.23.0",
+    "loopback": true,
+    "outboundProbeBlocked": true,
+    "playwrightInstalled": false,
+    "browserBinariesFound": 0,
+    "commandExitCode": 0,
+    "finalSessionStatus": "stopped"
+  },
+  "publicWorkerReady": false
+}

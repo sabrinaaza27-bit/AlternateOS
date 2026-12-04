@@ -1,0 +1,752 @@
+{
+  "recordedAt": "2026-12-04T17:03:18.507Z",
+  "transport": "Live loopback HTTP",
+  "browser": "159.0.8154.6",
+  "dataDirectory": "data\\product-regression-1796403752455",
+  "checks": [
+    "real registration, authenticated empty workspace, no QuantumCart seed",
+    "custom project scenario and DOM invariants, real baseline/singles/pair execution, immutable ownership",
+    "real ordered timeline comparison and keyboard dismissal",
+    "bounded minimization with real exact-signature confirmation and stored evidence matrix",
+    "fresh failure replay preserves the original failure signature",
+    "updated target URL healing replays the actual failing conditions and records before/after observations",
+    "unchanged application correctly classifies a persistent failure",
+    "a second independent non-QuantumCart application executes with different actions and assertions",
+    "project switching and direct refresh preserve project scope without changing jobs",
+    "JSON reports originate from owned persisted execution data",
+    "unauthorized metadata target is rejected before execution",
+    "sign-out/sign-in retains projects and new projects do not replace existing projects",
+    "second account cannot read projects, experiments or reports belonging to the first",
+    "HttpOnly authenticated session cookie and zero browser page errors",
+    "responsive empty workspace has no horizontal overflow at 390px"
+  ],
+  "projectA": "4496a326-0f61-4108-855c-dd53d77a9a43",
+  "projectB": "8657da77-0348-4d2b-a7cd-ddf8fa9767db",
+  "scenarioA": "f09e89b3-adfd-4f7c-b0b7-037e82538969",
+  "scenarioB": "9f76f00a-819d-4107-8383-6c26fe32581e",
+  "exploration": {
+    "id": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+    "projectId": "4496a326-0f61-4108-855c-dd53d77a9a43",
+    "ownerId": "eb562182-98ee-4455-995a-8cca987d4f55",
+    "scenarioId": "f09e89b3-adfd-4f7c-b0b7-037e82538969",
+    "environment": {
+      "id": "fabc629b-d275-467d-83e3-55a9d10792dc",
+      "projectId": "4496a326-0f61-4108-855c-dd53d77a9a43",
+      "name": "Staging",
+      "url": "http://127.0.0.1:26421/",
+      "grantId": "research",
+      "version": "v1",
+      "executionConsent": true,
+      "connectionStatus": "connected"
+    },
+    "browserRules": [
+      {
+        "id": "rule-03758472",
+        "name": "Submit research approval result",
+        "severity": "high",
+        "ruleType": "dom",
+        "selector": "[data-testid=\"count\"]",
+        "domOperator": "text-equals",
+        "expected": "1"
+      }
+    ],
+    "config": {
+      "seed": 2026,
+      "budget": 11,
+      "depth": 2,
+      "faults": [
+        "latency",
+        "repeat-action"
+      ],
+      "variant": "vulnerable",
+      "faultTarget": "/api/",
+      "latencyMs": 1400,
+      "repeatDelayMs": 750
+    },
+    "journey": {
+      "name": "Submit research approval",
+      "version": 1,
+      "steps": [
+        {
+          "id": "visit",
+          "type": "navigate",
+          "timeout": 3000,
+          "interventionPoint": false
+        },
+        {
+          "id": "action-03758241",
+          "type": "click",
+          "target": "submit-task",
+          "timeout": 3000,
+          "interventionPoint": true
+        },
+        {
+          "id": "action-03758371",
+          "type": "wait",
+          "target": "settled",
+          "timeout": 3000,
+          "interventionPoint": false
+        }
+      ]
+    },
+    "invariants": [],
+    "status": "completed",
+    "createdAt": "2026-12-04T17:02:39.186Z",
+    "timelines": [
+      {
+        "id": "45ad33f8-9741-4726-88b5-97b3d2272b44-t00",
+        "experimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+        "parentTimelineId": null,
+        "scenarioHash": "a13f5e2e7489cd68",
+        "faults": [],
+        "seed": 2026,
+        "status": "passed",
+        "durationMs": 835,
+        "network": [
+          {
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "durationMs": 16,
+            "actionId": "visit"
+          },
+          {
+            "method": "POST",
+            "path": "/api/submit",
+            "status": 200,
+            "durationMs": 11,
+            "actionId": "action-03758241"
+          }
+        ],
+        "consoleErrors": [],
+        "steps": [
+          {
+            "actionId": "visit",
+            "type": "navigate",
+            "status": "PASS",
+            "durationMs": 244,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t00/step-00.png"
+          },
+          {
+            "actionId": "action-03758241",
+            "type": "click",
+            "status": "PASS",
+            "durationMs": 133,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "1"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t00/step-01.png"
+          },
+          {
+            "actionId": "action-03758371",
+            "type": "wait",
+            "status": "PASS",
+            "durationMs": 95,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "1"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t00/step-02.png"
+          }
+        ],
+        "invariants": [
+          {
+            "id": "rule-03758472",
+            "name": "Submit research approval result",
+            "severity": "high",
+            "status": "PASS",
+            "expected": "1",
+            "observed": "1"
+          }
+        ],
+        "failureSignature": null,
+        "browserState": {
+          "url": "/",
+          "dom": [
+            {
+              "selector": "[data-testid=\"count\"]",
+              "present": true,
+              "visible": true,
+              "text": "1"
+            }
+          ],
+          "values": {},
+          "consoleErrorCount": 0
+        },
+        "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t00/screenshot.png"
+      },
+      {
+        "id": "45ad33f8-9741-4726-88b5-97b3d2272b44-t01",
+        "experimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+        "parentTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t00",
+        "scenarioHash": "f2b37893b0b081cd",
+        "faults": [
+          "latency"
+        ],
+        "seed": 2026,
+        "status": "passed",
+        "durationMs": 2018,
+        "network": [
+          {
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "durationMs": 11,
+            "actionId": "visit"
+          },
+          {
+            "method": "POST",
+            "path": "/api/submit",
+            "status": 200,
+            "durationMs": 1413,
+            "actionId": "action-03758241"
+          }
+        ],
+        "consoleErrors": [],
+        "steps": [
+          {
+            "actionId": "visit",
+            "type": "navigate",
+            "status": "PASS",
+            "durationMs": 187,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t01/step-00.png"
+          },
+          {
+            "actionId": "action-03758241",
+            "type": "click",
+            "status": "PASS",
+            "durationMs": 114,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t01/step-01.png"
+          },
+          {
+            "actionId": "action-03758371",
+            "type": "wait",
+            "status": "PASS",
+            "durationMs": 1456,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "1"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t01/step-02.png"
+          }
+        ],
+        "invariants": [
+          {
+            "id": "rule-03758472",
+            "name": "Submit research approval result",
+            "severity": "high",
+            "status": "PASS",
+            "expected": "1",
+            "observed": "1"
+          }
+        ],
+        "failureSignature": null,
+        "browserState": {
+          "url": "/",
+          "dom": [
+            {
+              "selector": "[data-testid=\"count\"]",
+              "present": true,
+              "visible": true,
+              "text": "1"
+            }
+          ],
+          "values": {},
+          "consoleErrorCount": 0
+        },
+        "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t01/screenshot.png"
+      },
+      {
+        "id": "45ad33f8-9741-4726-88b5-97b3d2272b44-t02",
+        "experimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+        "parentTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t00",
+        "scenarioHash": "2cfb8d9371dd3d68",
+        "faults": [
+          "repeat-action"
+        ],
+        "seed": 2026,
+        "status": "passed",
+        "durationMs": 1429,
+        "network": [
+          {
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "durationMs": 7,
+            "actionId": "visit"
+          },
+          {
+            "method": "POST",
+            "path": "/api/submit",
+            "status": 200,
+            "durationMs": 13,
+            "actionId": "action-03758241"
+          }
+        ],
+        "consoleErrors": [],
+        "steps": [
+          {
+            "actionId": "visit",
+            "type": "navigate",
+            "status": "PASS",
+            "durationMs": 188,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t02/step-00.png"
+          },
+          {
+            "actionId": "action-03758241",
+            "type": "click",
+            "status": "PASS",
+            "durationMs": 915,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "1"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t02/step-01.png"
+          },
+          {
+            "actionId": "action-03758371",
+            "type": "wait",
+            "status": "PASS",
+            "durationMs": 85,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "1"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t02/step-02.png"
+          }
+        ],
+        "invariants": [
+          {
+            "id": "rule-03758472",
+            "name": "Submit research approval result",
+            "severity": "high",
+            "status": "PASS",
+            "expected": "1",
+            "observed": "1"
+          }
+        ],
+        "failureSignature": null,
+        "browserState": {
+          "url": "/",
+          "dom": [
+            {
+              "selector": "[data-testid=\"count\"]",
+              "present": true,
+              "visible": true,
+              "text": "1"
+            }
+          ],
+          "values": {},
+          "consoleErrorCount": 0
+        },
+        "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t02/screenshot.png"
+      },
+      {
+        "id": "45ad33f8-9741-4726-88b5-97b3d2272b44-t03",
+        "experimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+        "parentTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t00",
+        "scenarioHash": "7ba0bdca4b990810",
+        "faults": [
+          "latency",
+          "repeat-action"
+        ],
+        "seed": 2026,
+        "status": "failed",
+        "durationMs": 3242,
+        "network": [
+          {
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "durationMs": 9,
+            "actionId": "visit"
+          },
+          {
+            "method": "POST",
+            "path": "/api/submit",
+            "status": 200,
+            "durationMs": 1412,
+            "actionId": "action-03758241"
+          },
+          {
+            "method": "POST",
+            "path": "/api/submit",
+            "status": 200,
+            "durationMs": 1413,
+            "actionId": "action-03758241"
+          }
+        ],
+        "consoleErrors": [],
+        "steps": [
+          {
+            "actionId": "visit",
+            "type": "navigate",
+            "status": "PASS",
+            "durationMs": 181,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t03/step-00.png"
+          },
+          {
+            "actionId": "action-03758241",
+            "type": "click",
+            "status": "PASS",
+            "durationMs": 911,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "0"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t03/step-01.png"
+          },
+          {
+            "actionId": "action-03758371",
+            "type": "wait",
+            "status": "PASS",
+            "durationMs": 1923,
+            "browserState": {
+              "url": "/",
+              "dom": [
+                {
+                  "selector": "[data-testid=\"count\"]",
+                  "present": true,
+                  "visible": true,
+                  "text": "2"
+                }
+              ],
+              "values": {},
+              "consoleErrorCount": 0
+            },
+            "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t03/step-02.png"
+          }
+        ],
+        "invariants": [
+          {
+            "id": "rule-03758472",
+            "name": "Submit research approval result",
+            "severity": "high",
+            "status": "FAIL",
+            "expected": "1",
+            "observed": "2"
+          }
+        ],
+        "failureSignature": "f62848836ff5",
+        "browserState": {
+          "url": "/",
+          "dom": [
+            {
+              "selector": "[data-testid=\"count\"]",
+              "present": true,
+              "visible": true,
+              "text": "2"
+            }
+          ],
+          "values": {},
+          "consoleErrorCount": 0
+        },
+        "screenshot": "/api/artifacts/45ad33f8-9741-4726-88b5-97b3d2272b44-t03/screenshot.png"
+      }
+    ],
+    "journeyHash": "9390babe68d8c0eb97cce0d5687bc0f72ba4561c94b4b078c6b0b2fb7dfce1fa",
+    "totalPossibleCombinations": 4,
+    "executedCombinations": 4,
+    "finishedAt": "2026-12-04T17:02:47.141Z"
+  },
+  "analysis": {
+    "id": "0073c8f2-0c4e-47b3-a791-ba0e3e42e707",
+    "sourceTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t03",
+    "sourceExperimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+    "originalFaults": [
+      "latency",
+      "repeat-action"
+    ],
+    "targetSignature": "f62848836ff5",
+    "reducedFaults": [
+      "latency",
+      "repeat-action"
+    ],
+    "removedFaults": [],
+    "attempts": [
+      {
+        "faults": [
+          "latency",
+          "repeat-action"
+        ],
+        "experimentId": "257f72dd-2b51-46fb-b0f8-0748716483d7",
+        "timelineId": "257f72dd-2b51-46fb-b0f8-0748716483d7-t00",
+        "reproduced": true,
+        "observedSignature": "f62848836ff5",
+        "outcome": "failed",
+        "strategy": "reproduction"
+      },
+      {
+        "faults": [
+          "latency",
+          "repeat-action"
+        ],
+        "experimentId": "57d6bda1-ed1c-4788-aeb9-88a6dcad7a3d",
+        "timelineId": "57d6bda1-ed1c-4788-aeb9-88a6dcad7a3d-t00",
+        "reproduced": true,
+        "observedSignature": "f62848836ff5",
+        "outcome": "failed",
+        "strategy": "reproduction"
+      },
+      {
+        "faults": [
+          "latency"
+        ],
+        "experimentId": "7d8ea449-9681-455d-ae63-b0df76f5730d",
+        "timelineId": "7d8ea449-9681-455d-ae63-b0df76f5730d-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "latency"
+        ],
+        "experimentId": "e7e950e2-b4d0-4384-8b91-db0464338c73",
+        "timelineId": "e7e950e2-b4d0-4384-8b91-db0464338c73-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "repeat-action"
+        ],
+        "experimentId": "64dce767-d0c6-46cc-8c5c-892fa2d7dea5",
+        "timelineId": "64dce767-d0c6-46cc-8c5c-892fa2d7dea5-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      },
+      {
+        "faults": [
+          "repeat-action"
+        ],
+        "experimentId": "e2627592-dafc-4ea5-8039-fc6304062a63",
+        "timelineId": "e2627592-dafc-4ea5-8039-fc6304062a63-t00",
+        "reproduced": false,
+        "observedSignature": null,
+        "outcome": "passed",
+        "strategy": "partition"
+      }
+    ],
+    "reproductionFraction": 1,
+    "budgetUsed": 6,
+    "budgetLimit": 8,
+    "status": "locally-minimal",
+    "createdAt": "2026-12-04T17:02:47.732Z",
+    "reproductionAttempts": 2,
+    "reproductionSuccesses": 2,
+    "finishedAt": "2026-12-04T17:03:01.121Z"
+  },
+  "healing": {
+    "id": "224503c9-de01-4f7a-a8d0-27e6555529a6",
+    "sourceExperimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+    "environment": {
+      "name": "Verification",
+      "url": "http://127.0.0.1:26421/fixed",
+      "grantId": "research",
+      "version": "v2",
+      "executionConsent": true,
+      "id": "7e415fb4-8abf-45f4-aeb6-32f10764f6ab",
+      "projectId": "4496a326-0f61-4108-855c-dd53d77a9a43",
+      "connectionStatus": "unverified"
+    },
+    "targetTimelineIds": [
+      "45ad33f8-9741-4726-88b5-97b3d2272b44-t03"
+    ],
+    "variant": "fixed",
+    "results": [
+      {
+        "originalTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t03",
+        "verificationExperimentId": "b93e0d1e-6309-414c-baab-562a14991d85",
+        "verificationTimelineId": "b93e0d1e-6309-414c-baab-562a14991d85-t00",
+        "originalSignature": "f62848836ff5",
+        "verificationSignature": null,
+        "outcome": "resolved",
+        "originalFaults": [
+          "latency",
+          "repeat-action"
+        ],
+        "variant": "fixed"
+      }
+    ],
+    "status": "completed",
+    "createdAt": "2026-12-04T17:03:04.554Z",
+    "resolvedCount": 1,
+    "persistentCount": 0,
+    "inconclusiveCount": 0,
+    "newFailureCount": 0,
+    "finishedAt": "2026-12-04T17:03:07.952Z"
+  },
+  "persistent": {
+    "id": "6eaa8dea-090b-4684-8fab-9b9970c0e0fd",
+    "sourceExperimentId": "45ad33f8-9741-4726-88b5-97b3d2272b44",
+    "environment": {
+      "id": "fabc629b-d275-467d-83e3-55a9d10792dc",
+      "projectId": "4496a326-0f61-4108-855c-dd53d77a9a43",
+      "name": "Staging",
+      "url": "http://127.0.0.1:26421/",
+      "grantId": "research",
+      "version": "v1",
+      "executionConsent": true,
+      "connectionStatus": "connected"
+    },
+    "targetTimelineIds": [
+      "45ad33f8-9741-4726-88b5-97b3d2272b44-t03"
+    ],
+    "variant": "vulnerable",
+    "results": [
+      {
+        "originalTimelineId": "45ad33f8-9741-4726-88b5-97b3d2272b44-t03",
+        "verificationExperimentId": "4e5b84d3-6332-42ab-b011-d9ef5cfb58ee",
+        "verificationTimelineId": "4e5b84d3-6332-42ab-b011-d9ef5cfb58ee-t00",
+        "originalSignature": "f62848836ff5",
+        "verificationSignature": "f62848836ff5",
+        "outcome": "persistent",
+        "originalFaults": [
+          "latency",
+          "repeat-action"
+        ],
+        "variant": "vulnerable"
+      }
+    ],
+    "status": "completed",
+    "createdAt": "2026-12-04T17:03:07.990Z",
+    "resolvedCount": 0,
+    "persistentCount": 1,
+    "inconclusiveCount": 0,
+    "newFailureCount": 0,
+    "finishedAt": "2026-12-04T17:03:11.385Z"
+  },
+  "limitations": [
+    "Isolated internal regression targets, not an owner production deployment.",
+    "Live GitHub authorization not exercised; owner GitHub App configuration required.",
+    "Source upload/execution unavailable.",
+    "No global minimality, universal bug freedom, or public deployment readiness claim."
+  ],
+  "accountIsolation": true
+}

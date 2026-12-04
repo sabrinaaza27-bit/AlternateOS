@@ -1,0 +1,44 @@
+{
+  "recordedDate": "2026-12-04",
+  "projectRef": "jgzhfjrlefbswpnqmcvj",
+  "transport": "real pg connection with verified TLS",
+  "fullSuite": {
+    "numTotalTests": 191,
+    "numPassedTests": 191,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  },
+  "liveTransactionChecks": [
+    {
+      "name": "actual Supabase transaction isolation uses a verified TLS connection and read-only transaction",
+      "status": "passed",
+      "durationMs": 1547.216
+    },
+    {
+      "name": "actual Supabase transaction isolation commits related work and rolls back failed work without leaving a test account",
+      "status": "passed",
+      "durationMs": 1223.7203000000004
+    },
+    {
+      "name": "actual Supabase transaction isolation rolls back a nested savepoint while retaining the outer transaction",
+      "status": "passed",
+      "durationMs": 1217.1138999999998
+    },
+    {
+      "name": "actual Supabase transaction isolation keeps two concurrently active transactions on separate clients",
+      "status": "passed",
+      "durationMs": 2308.1008
+    },
+    {
+      "name": "actual Supabase transaction isolation does not permit a read-only scope to become writable",
+      "status": "passed",
+      "durationMs": 537.3375999999998
+    }
+  ],
+  "notes": [
+    "Actual opt-in remote tests ran; none were skipped in this combined suite.",
+    "Synthetic rows were cleaned up after commit/rollback tests.",
+    "This verifies the connection/transaction foundation, not migration of the running SQLite Store or a public worker."
+  ]
+}

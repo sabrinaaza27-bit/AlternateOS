@@ -218,3 +218,8 @@ Unavailable observations remain UNKNOWN/inconclusive. Budget exhaustion, interru
 ## Testing Strategy
 
 Use existing package scripts and relevant unit/property, integration, security, MCP, and real browser acceptance checks. Recorded completion results are in docs/experiments/COMPLETION_VERIFICATION.md.
+
+
+## Product extension boundary — 4 December 2026
+
+The existing implementation is extended in place for authenticated personal workspaces, independent projects and administrator-approved application targets. Preserve original IDs, requirements, design decisions and historical evidence. This specification’s added product tasks are owned by Codex; actual generic browser/integration acceptance remains pending where unchecked. Shared architecture/security/acceptance contracts and known infrastructure limits are documented in docs/architecture/ARCHITECTURE.md and docs/submission/PRODUCT_REPORT.md. No Kiro execution or metadata is fabricated.

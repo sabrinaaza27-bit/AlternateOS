@@ -14,6 +14,11 @@ Continue the existing implementation. Original task descriptions and completion 
 - [x] 6. Add healing session dashboard to the React workspace UI.
 - [x] 7. Run actual browser verification against fixed variant and record classification evidence.
 
+
+### Product extension — Codex, 4 December 2026
+
+- [ ] 8. Verify selected updated application environment replay and real before/after classification through the authenticated product workflow.
+
 ## Task Dependency Graph
 
 ```json
@@ -60,9 +65,16 @@ Continue the existing implementation. Original task descriptions and completion 
       "tasks": [
         "5"
       ]
+    },
+    {
+      "id": 7,
+      "tasks": [
+        "8"
+      ]
     }
   ]
 }
+
 ```
 
 ## Notes
@@ -74,3 +86,5 @@ Codex local completion (1 December 2026): technical implementation and verificat
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
 
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
+
+Product evidence and limits: docs/submission/PRODUCT_REPORT.md and docs/experiments/PRODUCT_VERIFICATION.md. Earlier checked tasks describe historical verified scope, not a new browser acceptance claim. Product work is Codex work; genuine Kiro metadata and requirements remain unchanged.

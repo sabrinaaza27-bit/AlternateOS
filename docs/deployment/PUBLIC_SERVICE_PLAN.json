@@ -1,0 +1,65 @@
+{
+  "recordedDate": "2026-12-04",
+  "status": "postgres-transactions-verified-public-runtime-pending",
+  "activationAuthorized": false,
+  "resourcesCreated": [
+    "private alternateos schema in existing Supabase project"
+  ],
+  "frontend": {
+    "provider": "Vercel",
+    "project": "alternate-os",
+    "existingUrl": "https://alternate-os.vercel.app",
+    "redeployedInThisTask": false
+  },
+  "proposal": {
+    "provider": "Existing Vercel + Supabase only; no Render or additional subscription",
+    "api": {
+      "provider": "existing Vercel project",
+      "publicIngressImplemented": false
+    },
+    "worker": {
+      "providerCandidate": "Vercel Sandbox",
+      "activated": false,
+      "actualAccountPlanVerified": false,
+      "outboundIsolationVerified": false,
+      "billingGate": "Verify actual plan and included remaining quota before activation"
+    },
+    "database": {
+      "provider": "Supabase",
+      "projectRef": "jgzhfjrlefbswpnqmcvj",
+      "existingPlan": "free",
+      "schemaPrepared": true,
+      "implementedAdapter": false,
+      "repositoryDriverVerified": true,
+      "transactionLayerVerified": true
+    },
+    "artifacts": {
+      "planningDiskGb": 5,
+      "monthlyStorageUsdPerGb": 0.25,
+      "verifiedCrossServiceAccess": false
+    },
+    "baseMonthlyUsd": null,
+    "planningRangeUsd": null,
+    "exclusions": [
+      "Vercel plan and usage",
+      "tax",
+      "traffic overages",
+      "additional storage and backups",
+      "email",
+      "required sandbox or outbound-isolation service",
+      "currency conversion"
+    ],
+    "pricingStatus": "Vercel Sandbox Hobby has bounded included quotas; actual Vercel account plan/remaining quota was not returned by the connector. No paid worker or new subscription activated."
+  },
+  "preservedRuntime": {
+    "database": "node:sqlite",
+    "worker": "in-process BrowserRunner with bounded serial Engine",
+    "ingress": "loopback-only"
+  },
+  "releaseReady": false,
+  "pricingSources": [
+    "https://render.com/pricing.md",
+    "https://render.com/docs/disks",
+    "https://render.com/docs/postgresql-creating-connecting"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-04T15:18:17.237Z",
+  "status": "passed",
+  "browser": "159.0.8154.6",
+  "transport": "loopback HTTP",
+  "checks": [
+    "real registration, authenticated empty workspace, no QuantumCart seed",
+    "four equal onboarding cards, native keyboard focus containment and accessible cancel without project creation",
+    "honest upload, demo and missing GitHub configuration states do not create projects",
+    "desktop/mobile screenshots and no horizontal overflow in workspace or method dialog",
+    "real pending authorization request, local administrator CLI approval and live approval refresh without environment-variable edits or incomplete projects",
+    "two guided website connections validate actual HTTP targets before opening the original dashboard",
+    "returning projects, real zero experiment metrics, search, filtered empty state, views, settings and workspace navigation",
+    "refresh and real sign-out/sign-in preserve multiple projects and onboarding remains available",
+    "second account remains empty and cannot access the first account project"
+  ],
+  "projects": [
+    "36e098b2-1ab1-42b9-b93b-0d6b7700bcb9",
+    "3285963d-24d8-4838-8788-ca3921e7efe7"
+  ],
+  "errors": [],
+  "limitations": [
+    "GitHub App live authorization is external-configuration dependent.",
+    "Upload infrastructure unavailable; no demo app is built or automatically created.",
+    "This focused acceptance does not execute the experiment engine."
+  ]
+}

@@ -1,5 +1,23 @@
 # Authentic Kiro usage record
 
+## Codex landing and Supabase preparation — 4 December 2026
+
+The cinematic landing page, optional GSAP/Lenis motion, lazy product entry, browser verification, private Supabase schema preparation and pg connection verification were performed by Codex. No Kiro AI was invoked, no Kiro session was fabricated, no genuine Kiro-only task was checked and all five task-metadata hashes were preserved. Live Supabase migrations and database probes are documented separately from browser execution evidence. This work does not establish a completed public database/worker deployment. See ../experiments/LANDING_VERIFICATION.md and ../deployment/SUPABASE_SETUP.md. Previous genuine Kiro records below retain their original meaning.
+
+## Codex personal workspace/onboarding redesign — 4 December 2026
+
+Codex improved the existing personal workspace, four connection cards, cancellable native modal, guided website/GitHub workflows, persistent authorization-request/local-operator approval and atomic project connection. Existing testing UI/engines and genuine Kiro work were retained. No Kiro AI, session or metadata was fabricated; all five metadata hashes remain unchanged and literal Kiro-only tasks stay pending.
+
+Current live-loopback product acceptance passed fifteen checks with real non-QuantumCart regression targets, failure-signature minimization, replay and fixed-environment healing. This is Codex verification, not a genuine Kiro investigation. The focused workspace acceptance, full test results, screenshots and known external configuration requirements are in ../experiments/ONBOARDING_VERIFICATION.md. Earlier blocked attempts below remain preserved as historical evidence; approved process/network permission enabled this session's local browser verification. No commit, remote push or deployment was performed.
+
+## Codex product expansion — 4 December 2026
+
+Codex implemented the authenticated multi-project product extension, generic authorized target transport and rule/scenario wiring, scoped APIs/WS/artifacts/MCP, project workspace UI, GitHub App connection code and opt-in local recorder. Existing Codex/Kiro engines and the approved visual design were extended in place. No Kiro AI agent was invoked and no new Kiro session, screenshot or task metadata was created.
+
+Current local evidence: typecheck/lint/build pass; 139/169 tests pass, including all 14 added product tests. Thirty existing local-network tests fail with the same baseline connection-denied issue. Official SDK stdio discovery verifies the eleven current tool schemas; new full live API/browser communication is not verified. Product browser acceptance is blocked at sandboxed Chromium launch; preserved fixture acceptance fails network access. There is no new independent-target success claim and no genuine Kiro investigation. Live GitHub App authorization also awaits owner configuration.
+
+Product addenda were appended to existing specification documents without renumbering earlier tasks. Historical completed tasks retain their earlier meaning; new unverified browser/integration acceptance tasks remain unchecked. All five tasks.meta.json hashes remain unchanged. The tracked MCP configuration stays disabled and contains no token. Private account-scoped MCP setup and a concise future genuine investigation prompt are in ../deployment/PRODUCT_SETUP.md. The literal Kiro-only investigation/review requirements remain pending until real Kiro execution is possible. Earlier authentic evidence below is preserved.
+
 ## Codex UI redesign — 2 December 2026
 
 Codex implemented the user-approved desktop layout and responsive presentation in the existing React application. This includes real KPI summaries, the floating timeline inspector, console tabs, and navigation to existing workflows. No Kiro AI credits were consumed. Five existing `tasks.meta.json` files were hash-checked against the prior checkout and are unchanged. The final local browser acceptance passed 35 checks, including all eleven MCP tools through the official SDK; this remains Codex verification, not a genuine Kiro investigation. Historical Kiro records below are preserved.
@@ -602,3 +620,8 @@ Status: **remaining technical spec work implemented and verified locally**. Kiro
 
 See docs/experiments/COMPLETION_VERIFICATION.md and docs/submission/COMPLETION_REPORT.md for commands, references, and session-specific files.
 
+
+
+## Codex public-service continuation — 5 December 2026
+
+Codex added the Google identity flow, Vercel account/API adapter, exact HTTPS ingress, shared request counters, private artifact adapter/quotas/retention command, PostgreSQL target administration and continuous landing motion. The account/limit migration was applied to Supabase; production database/session secrets were configured only after the owner's explicit destination-specific approval. No Kiro AI credits or fabricated sessions were used. All five genuine task metadata hashes remain unchanged. New tests were not run at the owner's explicit request; historical passing results do not validate this revision. Isolated public workers, distributed jobs, OAuth owner credentials, storage activation and public acceptance remain incomplete. See ../deployment/PUBLIC_ACCOUNTS.md.

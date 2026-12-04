@@ -1,0 +1,9 @@
+# Links local Supabase work to the owner's existing project. Contains no credentials.
+project_id = "jgzhfjrlefbswpnqmcvj"
+
+[db]
+major_version = 17
+
+[api]
+schemas = ["public", "graphql_public"]
+# Private application tables in alternateos are deliberately not exposed to the Data API.

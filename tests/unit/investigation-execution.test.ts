@@ -14,7 +14,7 @@ const cleanups: (() => Promise<void>)[] = [];
 afterEach(async () => { for (const close of cleanups.splice(0)) await close(); vi.restoreAllMocks(); });
 async function fixture(required: Fault[] = ['latency', 'repeat-action']) {
   const directory = await mkdtemp(join(tmpdir(), 'alternateos-analysis-model-'));
-  const store = new Store(join(directory, 'model.sqlite'));
+  const store = (await Store.open(join(directory, 'model.sqlite')));
   const runner = new BrowserRunner({ target: 'http://127.0.0.1:29999', artifactRoot: join(directory, 'artifacts'), fixtureToken: 'synthetic-test' });
   vi.spyOn(runner, 'start').mockResolvedValue(); vi.spyOn(runner, 'close').mockResolvedValue();
   const execute = vi.spyOn(runner, 'execute').mockImplementation(async (experiment, timeline) => {
@@ -24,22 +24,22 @@ async function fixture(required: Fault[] = ['latency', 'repeat-action']) {
     timeline.failureSignature = signature(timeline.invariants); timeline.status = timeline.failureSignature ? 'failed' : 'passed';
   });
   const engine = new Engine(store, runner);
-  cleanups.push(async () => { await engine.close(); store.close(); await rm(directory, { recursive: true, force: true }); });
-  const source = engine.create(runSchema.parse({ faults: required, budget: 6 }));
-  await new Promise<void>(resolve => { const update = () => { if (!['queued', 'running'].includes(store.get(source.id)!.status)) { engine.off('update', update); resolve(); } }; engine.on('update', update); update(); });
-  const experiment = store.get(source.id)!;
+  cleanups.push(async () => { await engine.close(); (await store.close()); await rm(directory, { recursive: true, force: true }); });
+  const source = (await engine.create(runSchema.parse({ faults: required, budget: 6 })));
+  await new Promise<void>((resolve,reject)=>{const update=()=>{void store.get(source.id).then(record=>{if(record&&!['queued','running'].includes(record.status)){engine.off('update',update);resolve();}}).catch(reject);};engine.on('update',update);update();});
+  const experiment = (await store.get(source.id))!;
   const timeline = experiment.timelines.find(t => t.status === 'failed')!;
   return { engine, store, execute, experiment, timeline };
 }
 describe('real orchestrator with deterministic unit-model runner', () => {
   it('executes requested fault subsets and immutable source journey, never a budget-one baseline', async () => {
     const f = await fixture();
-    f.store.saveJourney({ ...f.store.journey(), name: 'Edited after source run' });
+    (await f.store.saveJourney({ ...(await f.store.journey()), name: 'Edited after source run' }));
     const analysis = await new ButterflyAnalyzer(f.engine).analyze(f.timeline, f.experiment);
     expect(analysis.status).toBe('locally-minimal'); expect(analysis.reducedFaults).toEqual(['latency', 'repeat-action']);
     expect(analysis.reproductionFraction).toBe(1); expect(analysis.reproductionAttempts).toBe(2);
     for (const attempt of analysis.attempts) {
-      const child = f.store.get(attempt.experimentId)!;
+      const child = (await f.store.get(attempt.experimentId))!;
       expect(child.timelines[0]?.faults).toEqual(attempt.faults);
       expect(child.journey).toEqual(f.experiment.journey); expect(child.invariants).toEqual(f.experiment.invariants);
     }
@@ -77,7 +77,7 @@ describe('real orchestrator with deterministic unit-model runner', () => {
     const fixed = await healer.heal(f.experiment, [f.timeline.id], 'fixed');
     const vulnerable = await healer.heal(f.experiment, [f.timeline.id], 'vulnerable');
     expect(fixed.resolvedCount).toBe(1); expect(vulnerable.persistentCount).toBe(1);
-    expect(f.store.get(fixed.results[0]!.verificationExperimentId)?.timelines[0]?.faults).toEqual(f.timeline.faults);
+    expect((await f.store.get(fixed.results[0]!.verificationExperimentId))?.timelines[0]?.faults).toEqual(f.timeline.faults);
     expect(classifyOutcome(f.timeline, { ...f.timeline, failureSignature: 'different' })).toBe('new-failure');
     expect(classifyOutcome(f.timeline, { ...f.timeline, status: 'passed', invariants: [] })).toBe('inconclusive');
   });

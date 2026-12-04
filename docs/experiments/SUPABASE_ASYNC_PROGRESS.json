@@ -1,0 +1,22 @@
+{
+  "recordedDate": "2026-12-05",
+  "localSuite": {
+    "numPassedTests": 186,
+    "numFailedTests": 0,
+    "numPendingTests": 6,
+    "success": true
+  },
+  "pendingTestsReason": "Six external Supabase checks are opt-in and were not run in this local regression.",
+  "remoteStoreProbe": "failed: missing _ordinal column; transaction rolled back",
+  "schemaMigration": "preserve_record_order pending; Supabase connector denied permission",
+  "runtimeSelection": "SQLite preserved; PostgreSQL consumer integration in progress",
+  "deployment": "not performed; authorized only once all required readiness gates pass",
+  "localBrowserRevalidation": {
+    "checks": 15,
+    "errors": [],
+    "transport": "actual live loopback HTTP",
+    "analysis": "locally-minimal",
+    "healingResolved": 1,
+    "healingPersistent": 1
+  }
+}

@@ -22,8 +22,9 @@ export function compareTimelines(left: Timeline, right: Timeline): TimelineCompa
   for (const [index, actionId] of [...new Set([...ids, ...rightIds])].entries()) {
     const a = left.steps.find(s => s.actionId === actionId), b = right.steps.find(s => s.actionId === actionId);
     if (!a || !b) { missingEvidence.push(`${actionId}: action missing from one timeline.`); continue; }
-    if (!a.snapshot || !b.snapshot) missingEvidence.push(`${actionId}: structured state unavailable.`);
+    if ((!a.snapshot && !a.browserState) || (!b.snapshot && !b.browserState)) missingEvidence.push(`${actionId}: structured state unavailable.`);
     const fields: string[] = [];
+    if (a.browserState && b.browserState && JSON.stringify(a.browserState) !== JSON.stringify(b.browserState)) fields.push('browser observations');
     if (a.status !== b.status || a.type !== b.type) fields.push('execution step');
     if (a.snapshot && b.snapshot && Object.keys(a.snapshot).some(key => Reflect.get(a.snapshot!, key) !== Reflect.get(b.snapshot!, key))) fields.push('application state');
     if (JSON.stringify(semanticNetwork(left, actionId)) !== JSON.stringify(semanticNetwork(right, actionId))) fields.push('network observations');

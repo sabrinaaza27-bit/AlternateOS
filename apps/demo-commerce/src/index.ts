@@ -53,11 +53,11 @@ const PRODUCT_CATALOG: Product[] = [
 ];
 
 // Intentionally vulnerable test fixture. Synthetic payments only. Never deploy publicly.
-export function createDemo(port: number, internalToken: string): Promise<Server> {
+export async function createDemo(port: number, internalToken: string): Promise<Promise<Server>> {
   const app = express();
   const db = new DatabaseSync(':memory:');
-  db.exec(`CREATE TABLE orders(id INTEGER PRIMARY KEY, session TEXT NOT NULL, amount INTEGER NOT NULL);
-    CREATE TABLE idempotency(session TEXT PRIMARY KEY, order_id INTEGER NOT NULL);`);
+  (await db.exec(`CREATE TABLE orders(id INTEGER PRIMARY KEY, session TEXT NOT NULL, amount INTEGER NOT NULL);
+    CREATE TABLE idempotency(session TEXT PRIMARY KEY, order_id INTEGER NOT NULL);`));
   let variant: 'vulnerable' | 'fixed' = 'vulnerable';
   app.use(express.json({ limit: '8kb' }));
   app.use((req, res, next) => {
@@ -66,14 +66,14 @@ export function createDemo(port: number, internalToken: string): Promise<Server>
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
   });
-  app.post('/__test/reset', (req, res) => {
+  app.post('/__test/reset', async (req, res) => {
     if (req.headers['x-alternateos-fixture'] !== internalToken) { res.status(403).end(); return; }
     variant = req.body.variant === 'fixed' ? 'fixed' : 'vulnerable';
-    db.exec('DELETE FROM orders; DELETE FROM idempotency;');
+    (await db.exec('DELETE FROM orders; DELETE FROM idempotency;'));
     res.json({ fixture: 'quantumcart-v1', variant });
   });
-  app.get('/__test/state', (_req, res) => {
-    const row = db.prepare('SELECT count(*) AS count, coalesce(sum(amount),0) AS total FROM orders').get();
+  app.get('/__test/state', async (_req, res) => {
+    const row = (await db.prepare('SELECT count(*) AS count, coalesce(sum(amount),0) AS total FROM orders').get());
     const count = Number(row?.count ?? 0);
     res.json({ orderCount: count, totalCharged: Number(row?.total ?? 0), stock: 10 - count, completed: count > 0 });
   });
@@ -99,29 +99,29 @@ export function createDemo(port: number, internalToken: string): Promise<Server>
 
   // Order history — returns real orders from the database for a given session.
   // The session parameter must pass the same validation as /api/checkout.
-  app.get('/api/orders', (req, res) => {
+  app.get('/api/orders', async (req, res) => {
     const session: unknown = req.query.session;
     if (typeof session !== 'string' || !/^[\w-]{1,80}$/.test(session)) {
       res.status(400).json({ error: 'Invalid session' }); return;
     }
-    const rows = db.prepare('SELECT id, session, amount FROM orders WHERE session = ? ORDER BY id ASC').all(session) as Array<{ id: number; session: string; amount: number }>;
+    const rows = (await db.prepare('SELECT id, session, amount FROM orders WHERE session = ? ORDER BY id ASC').all(session)) as Array<{ id: number; session: string; amount: number }>;
     res.json(rows.map(r => ({ orderId: r.id, session: r.session, amount: r.amount })));
   });
 
-  app.post('/api/checkout', (req, res) => {
+  app.post('/api/checkout', async (req, res) => {
     const session: unknown = req.body.session;
     if (typeof session !== 'string' || !/^[\w-]{1,80}$/.test(session)) { res.status(400).json({ error: 'Invalid session' }); return; }
     let id: number;
-    db.exec('BEGIN IMMEDIATE');
+    (await db.exec('BEGIN IMMEDIATE'));
     try {
-      const previous = variant === 'fixed' ? db.prepare('SELECT order_id FROM idempotency WHERE session=?').get(session) : undefined;
+      const previous = variant === 'fixed' ? (await db.prepare('SELECT order_id FROM idempotency WHERE session=?').get(session)) : undefined;
       if (previous) id = Number(previous.order_id);
       else {
-        id = Number(db.prepare('INSERT INTO orders(session,amount) VALUES(?,?)').run(session, 2400).lastInsertRowid);
-        if (variant === 'fixed') db.prepare('INSERT INTO idempotency VALUES(?,?)').run(session, id);
+        id = Number((await db.prepare('INSERT INTO orders(session,amount) VALUES(?,?)').run(session, 2400)).lastInsertRowid);
+        if (variant === 'fixed') (await db.prepare('INSERT INTO idempotency VALUES(?,?)').run(session, id));
       }
-      db.exec('COMMIT');
-    } catch (error) { db.exec('ROLLBACK'); throw error; }
+      (await db.exec('COMMIT'));
+    } catch (error) { (await db.exec('ROLLBACK')); throw error; }
     res.json({ orderId: id, amount: 2400, variant });
   });
   app.get('/', (_req, res) => res.type('html').send(`<!doctype html><html lang="en"><meta charset="utf-8"><title>QuantumCart · Controlled fixture</title>
@@ -143,6 +143,6 @@ export function createDemo(port: number, internalToken: string): Promise<Server>
     </script></html>`));
   return new Promise((resolve, reject) => {
     const server = app.listen(port, '127.0.0.1', () => resolve(server));
-    server.on('error', reject); server.on('close', () => db.close());
+    server.on('error', reject); server.on('close', async () => (await db.close()));
   });
 }

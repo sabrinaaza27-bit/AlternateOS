@@ -21,13 +21,13 @@ describe('browser redirect boundaries', () => {
     const close = (server: Server) => new Promise<void>(resolve => { server.close(() => resolve()); server.closeAllConnections(); });
     const directory = await mkdtemp(join(tmpdir(), 'alternateos-redirect-boundary-'));
     await listen(external, 25601); await listen(target, 25600);
-    const store = new Store(join(directory, 'test.sqlite'));
+    const store = (await Store.open(join(directory, 'test.sqlite')));
     const engine = new Engine(store, new BrowserRunner({ target: 'http://127.0.0.1:25600', fixtureToken: 'synthetic', artifactRoot: join(directory, 'artifacts') }));
     try {
-      const experiment = engine.create(runSchema.parse({ budget: 1, depth: 0 }));
-      await new Promise<void>(resolve => { const update = () => { if (!['running', 'queued'].includes(store.get(experiment.id)!.status)) { engine.off('update', update); resolve(); } }; engine.on('update', update); update(); });
-      expect(store.get(experiment.id)?.timelines[0]?.status).toBe('inconclusive');
+      const experiment = (await engine.create(runSchema.parse({ budget: 1, depth: 0 })));
+      await new Promise<void>((resolve,reject)=>{const update=()=>{void store.get(experiment.id).then(record=>{if(record&&!['queued','running'].includes(record.status)){engine.off('update',update);resolve();}}).catch(reject);};engine.on('update',update);update();});
+      expect((await store.get(experiment.id))?.timelines[0]?.status).toBe('inconclusive');
       expect(secondHops).toBe(0); expect(externalRequests).toBe(0);
-    } finally { await engine.close(); store.close(); await Promise.all([close(target), close(external)]); await rm(directory, { recursive: true, force: true }); }
+    } finally { await engine.close(); (await store.close()); await Promise.all([close(target), close(external)]); await rm(directory, { recursive: true, force: true }); }
   });
 });

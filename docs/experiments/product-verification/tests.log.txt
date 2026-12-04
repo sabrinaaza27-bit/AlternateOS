@@ -1,0 +1,136 @@
+
+ RUN  v5.1.2 C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos
+
+ ❯ tests/integration/fixture-variants.test.ts (17 tests | 17 failed) 362ms
+   ❯ fixed variant — sequential idempotency (4)
+     × returns the same orderId for two sequential calls with the same session 139ms
+     × server state shows exactly one order after two same-session calls 17ms
+     × two distinct sessions produce two distinct orderIds 20ms
+     × repeated same-session calls across N repetitions always return the same orderId 17ms
+   ❯ fixed variant — concurrent idempotency (4)
+     × concurrent requests with the same session all return the same orderId 28ms
+     × after N concurrent same-session calls, server shows exactly one order 18ms
+     × total charged equals exactly one unit price after concurrent same-session calls 13ms
+     × concurrent different sessions each get distinct orderIds 10ms
+   ❯ vulnerable variant — duplicate-charge behavior (4)
+     × two sequential calls with the same session produce two distinct orderIds 10ms
+     × server orderCount exceeds 1 after two same-session calls in vulnerable mode 10ms
+     × N concurrent same-session calls produce N distinct orderIds (property: all unique) 12ms
+     × after N concurrent same-session calls, orderCount equals N 9ms
+   ❯ variant switch — reset fidelity (3)
+     × switching from vulnerable to fixed clears all orders 9ms
+     × switching to fixed then calling the same session twice gives idempotent result 10ms
+     × switching back to vulnerable after fixed allows new duplicate inserts 13ms
+   ❯ fixture host enforcement (2)
+     × rejects reset with wrong token 8ms
+     × rejects checkout with invalid session string 14ms
+ ✓ tests/unit/engine-cancellation.test.ts (6 tests) 203ms
+ ✓ tests/unit/engine.test.ts (33 tests) 229ms
+ ✓ tests/unit/invariant-rules.test.ts (53 tests) 172ms
+ ✓ tests/unit/analysis.test.ts (16 tests) 199ms
+ ✓ tests/unit/workspace-data.test.ts (7 tests) 1869ms
+   ✓ product persistence and authorization primitives without network (7)
+     ✓ persists independent projects, environments, scenarios, and account ownership across restart 306ms
+     ✓ hashes sessions, enforces expiry/revocation, and encrypts persisted integration credentials 1245ms
+ ✓ tests/integration/redirects.test.ts (1 test) 1226ms
+   ✓ browser redirect boundaries (1)
+     ✓ rejects an entire redirect chain before a second hop or external origin is contacted 1222ms
+ ❯ tests/integration/security.test.ts (3 tests | 1 failed) 686ms
+   ❯ resource and authorization boundaries (3)
+     ✓ rejects unsafe target schemes, credentials, aliases, metadata, and query origins 9ms
+     ✓ enforces retention and quota without removing unrelated files or protected evidence 99ms
+     × rate limits mutations and rejects forged Hosts and origins before execution 575ms
+ ❯ tests/integration/services.test.ts (10 tests | 9 failed) 908ms
+   ❯ loopback API and persistence (10)
+     × returns authorized project and persists journey versions 16ms
+     × rejects unsafe experiment configuration {"budget":99} 5ms
+     × rejects unsafe experiment configuration {"targetUrl":"https://example.com"} 2ms
+     × rejects unsafe experiment configuration {"seed":-1} 3ms
+     × rejects unsafe experiment configuration {"faults":["shell-command"]} 3ms
+     × rejects cross-origin mutation 2ms
+     × rejects unsafe artifact references 2ms
+     × requires the process-only fixture reset token 2ms
+     × reports malformed JSON without internal paths 3ms
+     ✓ retains journey versions after closing and reopening the database 325ms
+ ✓ tests/integration/workspaces.test.ts (6 tests) 1455ms
+   ✓ authenticated product boundaries through in-process HTTP (6)
+     ✓ creates real isolated accounts with empty persistent workspaces 653ms
+ ✓ tests/integration/mcp-product-schema.test.ts (1 test) 2733ms
+   ✓ real SDK stdio discovery of product MCP contracts (1)
+     ✓ publishes the same eleven tools with validated project scenario and environment inputs 2731ms
+ ✓ tests/unit/investigation-execution.test.ts (8 tests) 3020ms
+   ✓ real orchestrator with deterministic unit-model runner (6)
+     ✓ executes requested fault subsets and immutable source journey, never a budget-one baseline 637ms
+     ✓ reduces a larger failing set through partitions 620ms
+     ✓ uses complements when the trigger spans partitions 668ms
+     ✓ cannot certify local minimality when the budget only confirms reproduction 499ms
+     ✓ rejects unrelated failures as reproduction or evidence of passing removals 333ms
+[alternateos-mcp] Server started. Waiting for requests.
+ ❯ tests/integration/mcp.test.ts (8 tests | 3 failed) 2333ms
+   ❯ MCP stdio server (8)
+     ✓ lists all eleven required tools 7ms
+     ✓ tool schemas have additionalProperties: false 3ms
+     × list_projects returns the authorized QuantumCart project 39ms
+     ✓ generate_timelines enumerates without executing 15ms
+     × create_scenario creates an experiment 5ms
+     × get_experiment_status returns stored experiment data 4ms
+     ✓ rejects invalid experimentId (non-UUID) 4ms
+     ✓ rejects extra unknown arguments to list_projects 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — sequential idempotency > returns the same orderId for two sequential calls with the same session
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — sequential idempotency > server state shows exactly one order after two same-session calls
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — sequential idempotency > two distinct sessions produce two distinct orderIds
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — sequential idempotency > repeated same-session calls across N repetitions always return the same orderId
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — concurrent idempotency > concurrent requests with the same session all return the same orderId
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — concurrent idempotency > after N concurrent same-session calls, server shows exactly one order
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — concurrent idempotency > total charged equals exactly one unit price after concurrent same-session calls
+ FAIL  tests/integration/fixture-variants.test.ts > fixed variant — concurrent idempotency > concurrent different sessions each get distinct orderIds
+ FAIL  tests/integration/fixture-variants.test.ts > vulnerable variant — duplicate-charge behavior > two sequential calls with the same session produce two distinct orderIds
+ FAIL  tests/integration/fixture-variants.test.ts > vulnerable variant — duplicate-charge behavior > server orderCount exceeds 1 after two same-session calls in vulnerable mode
+ FAIL  tests/integration/fixture-variants.test.ts > vulnerable variant — duplicate-charge behavior > N concurrent same-session calls produce N distinct orderIds (property: all unique)
+ FAIL  tests/integration/fixture-variants.test.ts > vulnerable variant — duplicate-charge behavior > after N concurrent same-session calls, orderCount equals N
+ FAIL  tests/integration/fixture-variants.test.ts > variant switch — reset fidelity > switching from vulnerable to fixed clears all orders
+ FAIL  tests/integration/fixture-variants.test.ts > variant switch — reset fidelity > switching to fixed then calling the same session twice gives idempotent result
+ FAIL  tests/integration/fixture-variants.test.ts > variant switch — reset fidelity > switching back to vulnerable after fixed allows new duplicate inserts
+ FAIL  tests/integration/fixture-variants.test.ts > fixture host enforcement > rejects reset with wrong token
+ FAIL  tests/integration/fixture-variants.test.ts > fixture host enforcement > rejects checkout with invalid session string
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > returns authorized project and persists journey versions
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects unsafe experiment configuration {"budget":99}
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects unsafe experiment configuration {"targetUrl":"https://example.com"}
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects unsafe experiment configuration {"seed":-1}
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects unsafe experiment configuration {"faults":["shell-command"]}
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects cross-origin mutation
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > rejects unsafe artifact references
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > requires the process-only fixture reset token
+ FAIL  tests/integration/services.test.ts > loopback API and persistence > reports malformed JSON without internal paths
+TypeError: fetch failed
+Caused by: Error: connect EACCES 127.0.0.1:15400
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4092, code: 'EACCES', syscall: 'connect', address: '127.0.0.1', port: 15400 }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/integration/mcp.test.ts > MCP stdio server > list_projects returns the authorized QuantumCart project
+ FAIL  tests/integration/mcp.test.ts > MCP stdio server > create_scenario creates an experiment
+ FAIL  tests/integration/mcp.test.ts > MCP stdio server > get_experiment_status returns stored experiment data
+McpError: MCP error -32603: fetch failed
+ ❯ McpError.fromError node_modules/@modelcontextprotocol/sdk/src/types.ts:2330:16
+ ❯ Client._onresponse node_modules/@modelcontextprotocol/sdk/src/shared/protocol.ts:963:36
+ ❯ _transport.onmessage node_modules/@modelcontextprotocol/sdk/src/shared/protocol.ts:636:22
+ ❯ StdioClientTransport.processReadBuffer node_modules/@modelcontextprotocol/sdk/src/client/stdio.ts:211:33
+ ❯ Socket.<anonymous> node_modules/@modelcontextprotocol/sdk/src/client/stdio.ts:162:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/integration/security.test.ts > resource and authorization boundaries > rate limits mutations and rejects forged Hosts and origins before execution
+Error: connect EACCES 127.0.0.1:25500
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  4 failed | 9 passed (13)
+      Tests  30 failed | 139 passed (169)
+   Start at  02:46:52
+   Duration  6.85s (import 58%, tests 39%, transform 3%, worker 1%)
+
+JSON report written to C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/work/product-tests.json

@@ -28,7 +28,7 @@ describe('MCP stdio server', () => {
 
   beforeAll(async () => {
     directory = await mkdtemp(join(tmpdir(), 'alternateos-mcp-test-'));
-    services = await startServices({ port: 24400, demoPort: 24401, dataRoot: directory });
+    services = await startServices({ fixture: true, port: 24400, demoPort: 24401, dataRoot: directory });
 
     // Invoke Node directly so stdio transport does not require a platform shell.
     const tsxBin = join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs');

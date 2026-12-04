@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-04",
+  "plans": [
+    {
+      "file": ".kiro/specs/alternateos-foundation/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 7,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/butterfly-effect-analysis/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 9,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/fault-injection-engine/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 6,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/invariant-engine/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 9,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/kiro-mcp-integration/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 8,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/multiverse-engine/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 6,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/quantumcart-demo/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 5,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/security-and-isolation/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 7,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/timeline-comparison/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 6,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/timeline-healing/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 8,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    },
+    {
+      "file": ".kiro/specs/timeline-visualization/tasks.md",
+      "headings": true,
+      "uniqueTaskIds": true,
+      "graphTaskReferencesValid": true,
+      "tasks": 6,
+      "note": "Local structural check; no current Kiro IDE diagnostic or session claim."
+    }
+  ]
+}

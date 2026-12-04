@@ -1,0 +1,7 @@
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> alternateos@0.1.0 test:e2e:onboarding
+> tsx tests/e2e/product-acceptance.ts --onboarding-only
+
+{"status":"passed","checks":9,"errors":[]}

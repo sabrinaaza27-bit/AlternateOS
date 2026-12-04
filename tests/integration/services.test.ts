@@ -9,7 +9,7 @@ import { defaultJourney } from '../../packages/shared-types/src/index.ts';
 describe('loopback API and persistence', () => {
   let services: Awaited<ReturnType<typeof startServices>>;
   let directory: string;
-  beforeAll(async () => { directory = await mkdtemp(join(tmpdir(), 'alternateos-integration-')); services = await startServices({ port: 14310, demoPort: 14311, dataRoot: directory }); });
+  beforeAll(async () => { directory = await mkdtemp(join(tmpdir(), 'alternateos-integration-')); services = await startServices({ fixture: true, port: 14310, demoPort: 14311, dataRoot: directory }); });
   afterAll(async () => { await services?.close(); if (directory) await rm(directory, { recursive: true, force: true }); });
   it('returns authorized project and persists journey versions', async () => {
     const project = await (await fetch(`${services.origin}/api/project`)).json();
@@ -18,7 +18,7 @@ describe('loopback API and persistence', () => {
     expect(update.status).toBe(200);
     const saved = await update.json();
     expect(saved.version).toBe(2);
-    expect(services.store.journey().name).toBe('Updated journey');
+    expect((await services.store.journey()).name).toBe('Updated journey');
   });
   it.each([{ budget: 99 }, { targetUrl: 'https://example.com' }, { seed: -1 }, { faults: ['shell-command'] }])('rejects unsafe experiment configuration %j', async config => {
     const response = await fetch(`${services.origin}/api/experiments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(config) });
@@ -42,13 +42,13 @@ describe('loopback API and persistence', () => {
     expect(response.status).toBe(400);
     expect(await response.text()).not.toContain(directory);
   });
-  it('retains journey versions after closing and reopening the database', () => {
+  it('retains journey versions after closing and reopening the database', async () => {
     const path = join(directory, 'reopen.sqlite');
-    const first = new Store(path);
-    first.saveJourney({ ...defaultJourney, name: 'Persist across restart' });
-    first.close();
-    const second = new Store(path);
-    try { expect(second.journey().name).toBe('Persist across restart'); expect(second.journey().version).toBe(2); }
-    finally { second.close(); }
+    const first = (await Store.open(path));
+    (await first.saveJourney({ ...defaultJourney, name: 'Persist across restart' }));
+    (await first.close());
+    const second = (await Store.open(path));
+    try { expect((await second.journey()).name).toBe('Persist across restart'); expect((await second.journey()).version).toBe(2); }
+    finally { (await second.close()); }
   });
 });

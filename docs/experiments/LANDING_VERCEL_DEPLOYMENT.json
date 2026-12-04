@@ -1,0 +1,166 @@
+{
+  "recordedDate": "2026-12-05",
+  "deploymentId": "dpl_7bFgPJHDUSCrcJmWFXmcMk4EnUbS",
+  "state": "READY",
+  "target": "production",
+  "account": "sagabeger4-7347",
+  "projectId": "prj_fq8i0TP7A28xJQS1djBfBAq2iYP6",
+  "stableUrl": "https://alternate-os.vercel.app",
+  "uniqueUrl": "https://alternate-2yi6lfkli-sagabeger4-7347.vercel.app",
+  "scope": "latest cinematic landing page, frontend-only",
+  "sourceManifest": {
+    "files": [
+      {
+        "file": "apps/web/index.html",
+        "bytes": 1146,
+        "sha256": "665e892648a9da849d5c1f6adda7485597c66338b151ac7137b4b1fd305341d6"
+      },
+      {
+        "file": "apps/web/package.json",
+        "bytes": 94,
+        "sha256": "93c9b7b637f54264776aec921a75cae02ffd2c632d71daa54c049c2cb56789fd"
+      },
+      {
+        "file": "apps/web/src/assets/alternateos-workspace.png",
+        "bytes": 551026,
+        "sha256": "d9446ca3b656b34d58e9379f96855c9a73a05a30abea0cdfe3582b011942a8b4"
+      },
+      {
+        "file": "apps/web/src/client.ts",
+        "bytes": 825,
+        "sha256": "02640a1b2580535cd7dd3ab3b78b645985ea482f249d587192d028f8c7f1d5fd"
+      },
+      {
+        "file": "apps/web/src/components/brand.tsx",
+        "bytes": 883,
+        "sha256": "ae6573d084b0ef7365ae1ba9dbeebdaa993bfa644d2fbc5531ccb27c0ffec942"
+      },
+      {
+        "file": "apps/web/src/components/dialog-focus.ts",
+        "bytes": 888,
+        "sha256": "7fc6fe459207a742eff1157bf97de367b56094b1247e060f62de7d118d41c6da"
+      },
+      {
+        "file": "apps/web/src/components/evidence.tsx",
+        "bytes": 8244,
+        "sha256": "25ab58b9b6fb4d42ac98a8f2fd2ed2199c72dc5c6900b000811135cf63ddfe65"
+      },
+      {
+        "file": "apps/web/src/components/landing-motion.ts",
+        "bytes": 4181,
+        "sha256": "459dd605d8762638558f51913b34a01c73ba9c1237f7864a660afc6bf315e028"
+      },
+      {
+        "file": "apps/web/src/components/landing.css",
+        "bytes": 20844,
+        "sha256": "cef0b6c2d76553d5370c0b468a77157bfd3d1a200b60f86c66062d249a66f06a"
+      },
+      {
+        "file": "apps/web/src/components/landing.tsx",
+        "bytes": 21114,
+        "sha256": "066f689fd4affb0a82ca89944dba0d53e7ac212d3f18a93aa981a7333692b232"
+      },
+      {
+        "file": "apps/web/src/components/onboarding.tsx",
+        "bytes": 22088,
+        "sha256": "9321f833f0c80efdce8924ae27e85b9db7f2e1331cb92a7882b79c67523f14e5"
+      },
+      {
+        "file": "apps/web/src/components/recorder.tsx",
+        "bytes": 3691,
+        "sha256": "7c870cc37da2996dbaddc7a8cefbd162661ac365920c4ee12e7498d26b1f6b92"
+      },
+      {
+        "file": "apps/web/src/components/scenarios.tsx",
+        "bytes": 10794,
+        "sha256": "19a93bcce2e89acf298abfc6aab791649209ea3614d578cb1ee994d5275f649a"
+      },
+      {
+        "file": "apps/web/src/components/workspace.tsx",
+        "bytes": 10000,
+        "sha256": "5bc8bdae04a0d6367f7eaa968377b7265335f15aa4787ad408a5ec3ee3039622"
+      },
+      {
+        "file": "apps/web/src/main.tsx",
+        "bytes": 943,
+        "sha256": "16f853575a29f93899a78f23a658882cf8ac2700b1c44cb326fc90be045e7f68"
+      },
+      {
+        "file": "apps/web/src/product.tsx",
+        "bytes": 31268,
+        "sha256": "16068aaae603346343937ebca707ffcc93bfba6bffc0c3d7a8d34f03440c3619"
+      },
+      {
+        "file": "apps/web/src/style.css",
+        "bytes": 62963,
+        "sha256": "fe310174a7d7940b3a1d1c374c90e5d6cc27e34abce27bc9afa2a81f468857c1"
+      },
+      {
+        "file": "apps/web/src/workspace-app.tsx",
+        "bytes": 47368,
+        "sha256": "81d322b43cfd7196e0099437213fae2481cf782f76016f7697b846dd081e3c3f"
+      },
+      {
+        "file": "apps/web/vite.config.ts",
+        "bytes": 420,
+        "sha256": "580fa80cf2eed1d419a502727721bf618c1e78802765a498b66b740879197a74"
+      },
+      {
+        "file": "package-lock.json",
+        "bytes": 168495,
+        "sha256": "292a6caa513392faa27a19cdbbe7c04ff0c868f970a2ada338fc6b5e10534765"
+      },
+      {
+        "file": "package.json",
+        "bytes": 1875,
+        "sha256": "3e3bef64b796c11041cedb8fed721eeeef86c5304b625710ac7d55c9884eb12f"
+      },
+      {
+        "file": "packages/analysis-engine/src/comparison.ts",
+        "bytes": 3804,
+        "sha256": "b66a1ec826d9d8883877c85d71fe6aa362e4eecf9f24dfd6461707a416410465"
+      },
+      {
+        "file": "packages/shared-types/src/index.ts",
+        "bytes": 11616,
+        "sha256": "3c51aab56b82f103463dedc23a8e5e07a2201b1e41e43f375c7791011e0bde15"
+      },
+      {
+        "file": "packages/shared-types/src/product.ts",
+        "bytes": 5748,
+        "sha256": "e27222fb66570414a248ef0d0190ef1b19458009f179496fb61a5bd7613b0a4b"
+      },
+      {
+        "file": "tsconfig.json",
+        "bytes": 549,
+        "sha256": "48c052648a7fa2ed1fc683608e09738f7b5c60150573447b68e887eaf1be838b"
+      },
+      {
+        "file": "vercel.json",
+        "bytes": 612,
+        "sha256": "05c6943d6e03f3249e8ceb8df79a5f3632cd33d834715e7bc14966ec16749d8b"
+      }
+    ],
+    "bytes": 1203337,
+    "characters": 1203174,
+    "sha256": "cc5b8732782932296cc5360848cee54dcf60699389b423525794a4c9d7e9c04a",
+    "scope": "Frontend source dependency closure only; no API server, fixture, secrets, runtime data or Kiro metadata."
+  },
+  "verification": {
+    "localPreviewBuild": "PASS",
+    "localBrowserChecks": 14,
+    "localPageErrors": 0,
+    "vercelInspect": "Ready; stable aliases assigned",
+    "remoteHttp": "302 to Vercel SSO; rendered remote browser not verified",
+    "deploymentProtection": "vercel_authentication retained"
+  },
+  "backendDeployed": false,
+  "googleLoginAvailable": false,
+  "browserWorkerAvailable": false,
+  "githubPushed": false,
+  "notes": [
+    "CLI login and explicit project/scope were verified before deployment.",
+    "Uploaded only the 26 allowlisted frontend dependency files; no environment files, database credentials, API runtime or Kiro metadata.",
+    "Supabase integration remains repository-side and is not connected to this static frontend deployment."
+  ]
+}

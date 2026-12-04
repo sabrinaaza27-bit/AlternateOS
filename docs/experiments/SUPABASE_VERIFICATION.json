@@ -1,0 +1,71 @@
+{
+  "recordedDate": "2026-12-04",
+  "actor": "Codex",
+  "project": {
+    "name": "AlternateOS",
+    "ref": "jgzhfjrlefbswpnqmcvj",
+    "region": "ap-northeast-1",
+    "status": "ACTIVE_HEALTHY",
+    "organizationPlan": "free"
+  },
+  "scope": "existing-project-schema-and-server-connection-preparation",
+  "existingApplicationTablesBefore": 0,
+  "migrationsApplied": [
+    "alternateos_private_schema",
+    "artifact_name_pattern"
+  ],
+  "actualDatabaseChecks": {
+    "tableCount": 21,
+    "allRlsEnabled": true,
+    "frontendReadableTables": 0,
+    "transactionalRelatedRecordInsert": "PASS",
+    "validActionScreenshotName": "PASS",
+    "invalidArtifactNameRejected": "PASS",
+    "testUsersAfterRollback": 0,
+    "testExperimentsAfterRollback": 0
+  },
+  "securityIssues": {
+    "warningsOrCritical": 0,
+    "checkStatus": "complete"
+  },
+  "repositoryDriverConnection": "verified",
+  "runtimePersistence": "existing-SQLite",
+  "runtimeMigratedToSupabase": false,
+  "publicWorkerActivated": false,
+  "paidResourceCreated": false,
+  "paidPlanActivated": false,
+  "githubPushed": false,
+  "vercelRedeployed": false,
+  "limitations": [
+    "Connected-account SQL checks are not a repository-to-database driver test.",
+    "The async Store adapter, private worker and public ingress/OAuth release gates remain incomplete.",
+    "No local user data, execution evidence, fixture seeds, secrets or Kiro metadata were imported."
+  ],
+  "actualDriverProbe": {
+    "recordedAt": "2026-12-04T16:05:50.615Z",
+    "projectRef": "jgzhfjrlefbswpnqmcvj",
+    "connection": "verified",
+    "tlsVerification": true,
+    "readOnlyProbe": true,
+    "tableCount": 21,
+    "allRlsEnabled": true,
+    "clientReadableTables": 0,
+    "schemaVersion": 10,
+    "runtimeStore": "sqlite",
+    "runtimeMigrated": false
+  },
+  "connectionRepairs": [
+    "Trusted provider CA added; TLS and hostname verification retained.",
+    "Removed copied placeholder brackets from the private password field after a successful read-only probe; original file backed up under ignored work/."
+  ],
+  "migrationVersions": [
+    {
+      "version": "20261204155114",
+      "name": "alternateos_private_schema"
+    },
+    {
+      "version": "20261204155215",
+      "name": "artifact_name_pattern"
+    }
+  ]
+}

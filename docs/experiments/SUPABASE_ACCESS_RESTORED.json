@@ -1,0 +1,66 @@
+{
+  "recordedDate": "2026-12-05",
+  "projectRef": "jgzhfjrlefbswpnqmcvj",
+  "accessRestored": true,
+  "appliedMigration": {
+    "version": "20261204172705",
+    "name": "preserve_record_order"
+  },
+  "liveChecks": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "name": "existing API with Supabase persistence registers and authenticates through existing routes and rolls back the isolated test account",
+      "status": "passed"
+    },
+    {
+      "name": "existing Store on real Supabase uses the same account/project/session methods with nested transactions and complete rollback",
+      "status": "passed"
+    },
+    {
+      "name": "actual Supabase transaction isolation uses a verified TLS connection and read-only transaction",
+      "status": "passed"
+    },
+    {
+      "name": "actual Supabase transaction isolation commits related work and rolls back failed work without leaving a test account",
+      "status": "passed"
+    },
+    {
+      "name": "actual Supabase transaction isolation rolls back a nested savepoint while retaining the outer transaction",
+      "status": "passed"
+    },
+    {
+      "name": "actual Supabase transaction isolation keeps two concurrently active transactions on separate clients",
+      "status": "passed"
+    },
+    {
+      "name": "actual Supabase transaction isolation does not permit a read-only scope to become writable",
+      "status": "passed"
+    }
+  ],
+  "postTestDatabase": {
+    "users": 0,
+    "experiments": 0,
+    "tables": 21,
+    "allRlsEnabled": true,
+    "ordinalColumns": 3
+  },
+  "securityAdvisor": {
+    "scope": "warning-or-critical security findings",
+    "status": "complete",
+    "issues": 0
+  },
+  "runtimeSelection": "ALTERNATEOS_DATABASE=postgres is explicit opt-in; default SQLite preserved",
+  "publicDeploymentReady": false,
+  "deployed": false,
+  "combinedSuite": {
+    "numTotalTests": 193,
+    "numPassedTests": 193,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "success": true
+  }
+}

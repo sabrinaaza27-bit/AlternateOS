@@ -108,3 +108,7 @@ The following are not requirements violations — they are known gaps documented
 6. No normalized per-step evidence rows, retention, or rate-limit enforcement.
 7. MCP server has not been activated or exercised in a live Kiro IDE session.
 8. Kiro hooks are defined as JSON files but have not been verified to fire in a live IDE session.
+
+## Product extension boundary — 4 December 2026
+
+The existing implementation is extended in place for authenticated personal workspaces, independent projects and administrator-approved application targets. Preserve original IDs, requirements, design decisions and historical evidence. This specification’s added product tasks are owned by Codex; actual generic browser/integration acceptance remains pending where unchecked. Shared architecture/security/acceptance contracts and known infrastructure limits are documented in docs/architecture/ARCHITECTURE.md and docs/submission/PRODUCT_REPORT.md. No Kiro execution or metadata is fabricated.

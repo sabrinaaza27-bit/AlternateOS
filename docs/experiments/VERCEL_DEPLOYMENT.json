@@ -1,0 +1,168 @@
+{
+  "recordedDate": "2026-12-04",
+  "actor": "Codex",
+  "scope": "initial-frontend-only",
+  "deployment": {
+    "id": "dpl_G4QosWGQ3Qu1kj7huKYDVmQNf8b3",
+    "projectId": "prj_fq8i0TP7A28xJQS1djBfBAq2iYP6",
+    "teamId": "team_10nDsleMsZMKq0Z2zTr4IpLI",
+    "target": "production",
+    "state": "READY",
+    "aliasError": null,
+    "url": "https://alternate-os.vercel.app",
+    "uniqueUrl": "https://alternate-40qwjzy6y-sagabeger4-7347.vercel.app",
+    "nodeVersion": "24.x",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    }
+  },
+  "source": {
+    "baseCommit": "62dc44d1abec502ddf55beb2911ee5ef9fe613f1",
+    "uncommitted": true,
+    "gitPushed": false,
+    "manifest": {
+      "files": [
+        {
+          "file": "apps/web/index.html",
+          "bytes": 460,
+          "sha256": "1277d55f1cd42e357d8f8b412f985550c0ab17f2bdba040d33f218c442845950"
+        },
+        {
+          "file": "apps/web/package.json",
+          "bytes": 94,
+          "sha256": "93c9b7b637f54264776aec921a75cae02ffd2c632d71daa54c049c2cb56789fd"
+        },
+        {
+          "file": "apps/web/src/client.ts",
+          "bytes": 825,
+          "sha256": "02640a1b2580535cd7dd3ab3b78b645985ea482f249d587192d028f8c7f1d5fd"
+        },
+        {
+          "file": "apps/web/src/components/brand.tsx",
+          "bytes": 883,
+          "sha256": "ae6573d084b0ef7365ae1ba9dbeebdaa993bfa644d2fbc5531ccb27c0ffec942"
+        },
+        {
+          "file": "apps/web/src/components/dialog-focus.ts",
+          "bytes": 888,
+          "sha256": "7fc6fe459207a742eff1157bf97de367b56094b1247e060f62de7d118d41c6da"
+        },
+        {
+          "file": "apps/web/src/components/evidence.tsx",
+          "bytes": 8244,
+          "sha256": "25ab58b9b6fb4d42ac98a8f2fd2ed2199c72dc5c6900b000811135cf63ddfe65"
+        },
+        {
+          "file": "apps/web/src/components/onboarding.tsx",
+          "bytes": 22088,
+          "sha256": "9321f833f0c80efdce8924ae27e85b9db7f2e1331cb92a7882b79c67523f14e5"
+        },
+        {
+          "file": "apps/web/src/components/recorder.tsx",
+          "bytes": 3691,
+          "sha256": "7c870cc37da2996dbaddc7a8cefbd162661ac365920c4ee12e7498d26b1f6b92"
+        },
+        {
+          "file": "apps/web/src/components/scenarios.tsx",
+          "bytes": 10794,
+          "sha256": "19a93bcce2e89acf298abfc6aab791649209ea3614d578cb1ee994d5275f649a"
+        },
+        {
+          "file": "apps/web/src/components/workspace.tsx",
+          "bytes": 10000,
+          "sha256": "5bc8bdae04a0d6367f7eaa968377b7265335f15aa4787ad408a5ec3ee3039622"
+        },
+        {
+          "file": "apps/web/src/main.tsx",
+          "bytes": 47558,
+          "sha256": "ad5c8041ae6715b6eb27cc590a4251de37c43b54698699533a22c67d8eb234f5"
+        },
+        {
+          "file": "apps/web/src/product.tsx",
+          "bytes": 33305,
+          "sha256": "d59a22636898bb7a1aaa7ebfb5802200b056b67be91afcc50f34467f53c58839"
+        },
+        {
+          "file": "apps/web/src/style.css",
+          "bytes": 62963,
+          "sha256": "fe310174a7d7940b3a1d1c374c90e5d6cc27e34abce27bc9afa2a81f468857c1"
+        },
+        {
+          "file": "apps/web/vite.config.ts",
+          "bytes": 420,
+          "sha256": "580fa80cf2eed1d419a502727721bf618c1e78802765a498b66b740879197a74"
+        },
+        {
+          "file": "package-lock.json",
+          "bytes": 161217,
+          "sha256": "a38069ddc0ab19653c8fb6171ea4e1deb71413c17f13cbfbe9163b451756f5f7"
+        },
+        {
+          "file": "package.json",
+          "bytes": 1654,
+          "sha256": "c0b68c87f97e5de5f72a9677c1451f1b867f7845a110d624aa19a76aca9676c5"
+        },
+        {
+          "file": "packages/analysis-engine/src/comparison.ts",
+          "bytes": 3804,
+          "sha256": "b66a1ec826d9d8883877c85d71fe6aa362e4eecf9f24dfd6461707a416410465"
+        },
+        {
+          "file": "packages/shared-types/src/index.ts",
+          "bytes": 11616,
+          "sha256": "3c51aab56b82f103463dedc23a8e5e07a2201b1e41e43f375c7791011e0bde15"
+        },
+        {
+          "file": "packages/shared-types/src/product.ts",
+          "bytes": 5748,
+          "sha256": "e27222fb66570414a248ef0d0190ef1b19458009f179496fb61a5bd7613b0a4b"
+        },
+        {
+          "file": "tsconfig.json",
+          "bytes": 549,
+          "sha256": "48c052648a7fa2ed1fc683608e09738f7b5c60150573447b68e887eaf1be838b"
+        },
+        {
+          "file": "vercel.json",
+          "bytes": 612,
+          "sha256": "05c6943d6e03f3249e8ceb8df79a5f3632cd33d834715e7bc14966ec16749d8b"
+        }
+      ],
+      "bytes": 413392,
+      "characters": 413248,
+      "sha256": "57d9ca4e515b3a6698927375436e3a923c803ae475e58f56abae6357d16500fb",
+      "scope": "Frontend source dependency closure only; no API server, fixture, secrets, runtime data or Kiro metadata."
+    }
+  },
+  "verification": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "previewBuild": "PASS",
+    "normalBuild": "PASS",
+    "localFrontendBrowserChecks": 5,
+    "localOnboardingBrowserChecks": 9,
+    "remoteMethod": "authenticated HTTP through Vercel connector",
+    "remoteRootStatus": 200,
+    "remoteAppStatus": 200,
+    "remoteJavascript": {
+      "path": "/assets/index-6MekeyDP.js",
+      "status": 200,
+      "containsPendingBackendNotice": true,
+      "matchesLocalPreviewAsset": true
+    },
+    "remoteGoogleCallbackStatus": 404,
+    "fileInventory": {
+      "count": 21,
+      "sourceCount": 21,
+      "missing": [],
+      "unexpectedSourceFiles": []
+    }
+  },
+  "limitations": [
+    "No remote browser rendering check or anonymous-access verification.",
+    "Google OAuth handler, public backend, database and isolated worker are not deployed.",
+    "Existing Vercel access protection retained.",
+    "No Kiro AI used; no Kiro investigation evidence fabricated."
+  ]
+}

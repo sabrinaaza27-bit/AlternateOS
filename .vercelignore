@@ -1,0 +1,15 @@
+.git/
+.kiro/
+.env*
+node_modules/
+data/
+artifacts/
+work/
+docs/
+tests/
+supabase/.temp/
+supabase/migrations/
+*.log
+pnpm-lock.yaml
+pnpm-workspace.yaml
+.npmrc

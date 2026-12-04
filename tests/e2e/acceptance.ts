@@ -11,7 +11,7 @@ import { toolText } from '../helpers/mcp.ts';
 import type { ButterflyAnalysis, HealingSession, Experiment } from '../../packages/shared-types/src/index.ts';
 
 const root = resolve('.');
-const services = await startServices({ port: 24310, demoPort: 24311, dataRoot: join(root, 'data', 'completion') });
+const services = await startServices({ fixture: true, port: 24310, demoPort: 24311, dataRoot: join(root, 'data', 'completion') });
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined });
 const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, reducedMotion: 'reduce' });
 const errors: string[] = [];
@@ -73,14 +73,14 @@ try {
   assert.equal(analysis.reproductionSuccesses, 2); assert.equal(analysis.reproductionAttempts, 2);
   await page.getByTestId('analysis-minimal').filter({ hasText: 'Repeated click' }).waitFor();
   for (const attempt of analysis.attempts) {
-    const record = services.store.get(attempt.experimentId)!;
+    const record = (await services.store.get(attempt.experimentId))!;
     assert.deepEqual(record.timelines[0]?.faults, attempt.faults);
     assert.deepEqual(record.journey, exploration.journey);
     assert.deepEqual(record.invariants, exploration.invariants);
     assert.equal(attempt.reproduced, record.timelines[0]?.failureSignature === failure.failureSignature && record.timelines[0]?.status === 'failed');
   }
-  assert.equal(services.store.getAnalysis(analysis.id)?.budgetUsed, analysis.budgetUsed);
-  assert.equal(services.store.db.prepare('SELECT count(*) AS count FROM analysis_steps WHERE analysis_id=?').get(analysis.id)?.count, analysis.attempts.length);
+  assert.equal((await services.store.getAnalysis(analysis.id))?.budgetUsed, analysis.budgetUsed);
+  assert.equal((await services.store.db.prepare('SELECT count(*) AS count FROM analysis_steps WHERE analysis_id=?').get(analysis.id))?.count, analysis.attempts.length);
   await page.screenshot({ path: join(root, 'docs/screenshots/completion-analysis.png'), fullPage: true });
   await page.getByRole('button', { name: 'Inspect execution 1' }).click();
   await page.locator('.timeline-node.investigation-node').waitFor();
@@ -107,7 +107,7 @@ try {
   await page.getByRole('button', { name: 'Run healing session', exact: true }).click();
   const healing: HealingSession = await (await healingResponse).json();
   assert.equal(healing.resolvedCount, 1); assert.equal(healing.results.length, 1);
-  const verified = services.store.get(healing.results[0]!.verificationExperimentId)!;
+  const verified = (await services.store.get(healing.results[0]!.verificationExperimentId))!;
   assert.deepEqual(verified.timelines[0]?.faults, failure.faults); assert.equal(verified.timelines[0]?.snapshot?.orderCount, 1);
   await page.locator('.healing-counts').filter({ hasText: '1 resolved' }).waitFor();
   assert.match(await page.locator('.healing-counts').first().innerText(), /1 previous failures/);
@@ -179,11 +179,11 @@ try {
   const inFlight = await waitForExperiment(inFlightId);
   assert.equal(inFlight.status, 'cancelled');
   assert.equal(inFlight.timelines[0]?.status, 'cancelled');
-  const originalJourney = services.store.journey();
-  services.store.saveJourney({ ...originalJourney, steps: [...originalJourney.steps, { id: 'unavailable-element', type: 'wait', target: 'element-that-does-not-exist', timeout: 100, interventionPoint: false }] });
-  const uncertain = services.engine.create({ ...exploration.config, budget: 1, depth: 0 });
+  const originalJourney = (await services.store.journey());
+  (await services.store.saveJourney({ ...originalJourney, steps: [...originalJourney.steps, { id: 'unavailable-element', type: 'wait', target: 'element-that-does-not-exist', timeout: 100, interventionPoint: false }] }));
+  const uncertain = (await services.engine.create({ ...exploration.config, budget: 1, depth: 0 }));
   const inconclusive = await waitForExperiment(uncertain.id);
-  services.store.saveJourney(originalJourney);
+  (await services.store.saveJourney(originalJourney));
   assert.equal(inconclusive.timelines[0]?.status, 'inconclusive');
   await page.reload();
   await page.locator('.timeline-node.inconclusive').waitFor();

@@ -14,6 +14,12 @@ Continue the existing implementation. Original task descriptions and completion 
 - [x] 6. Add editable invariant persistence in the UI.
 - [x] 7. Add DOM/network/cross-field rule types.
 
+
+### Product extension — Codex, 4 December 2026
+
+- [x] 8. Extend existing evaluators/contracts for bounded generic browser observations and UNKNOWN adapter values; verify observed primitive results locally.
+- [ ] 9. Verify generic DOM/network/URL/console/JSON invariants in the authenticated browser workflow.
+
 ## Task Dependency Graph
 
 ```json
@@ -60,9 +66,22 @@ Continue the existing implementation. Original task descriptions and completion 
       "tasks": [
         "5"
       ]
+    },
+    {
+      "id": 7,
+      "tasks": [
+        "8"
+      ]
+    },
+    {
+      "id": 8,
+      "tasks": [
+        "9"
+      ]
     }
   ]
 }
+
 ```
 
 ## Notes
@@ -72,3 +91,5 @@ Task numbers were added only where absent, in the existing order. Sequential wav
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
 
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
+
+Product evidence and limits: docs/submission/PRODUCT_REPORT.md and docs/experiments/PRODUCT_VERIFICATION.md. Earlier checked tasks describe historical verified scope, not a new browser acceptance claim. Product work is Codex work; genuine Kiro metadata and requirements remain unchanged.

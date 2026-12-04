@@ -1,0 +1,1037 @@
+{
+  "date": "2026-12-04",
+  "commands": [
+    {
+      "name": "typecheck",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0,
+      "seconds": 7.28,
+      "log": "work\\final-typecheck.log"
+    },
+    {
+      "name": "lint",
+      "command": "node node_modules/eslint/bin/eslint.js .",
+      "exitCode": 0,
+      "seconds": 6.46,
+      "log": "work\\final-lint.log"
+    },
+    {
+      "name": "tests",
+      "command": "node node_modules/vitest/vitest.mjs run --reporter=default --reporter=json --outputFile.json=work/product-tests.json",
+      "exitCode": 1,
+      "seconds": 7.57,
+      "log": "work\\final-tests.log"
+    },
+    {
+      "name": "build",
+      "command": "node node_modules/vite/bin/vite.js build --config apps/web/vite.config.ts",
+      "exitCode": 0,
+      "seconds": 2.52,
+      "log": "work\\final-build.log"
+    },
+    {
+      "name": "product-browser",
+      "command": "node node_modules/tsx/dist/cli.mjs tests/e2e/product-acceptance.ts",
+      "exitCode": 1,
+      "seconds": 2.41,
+      "log": "work\\final-product-browser.log"
+    },
+    {
+      "name": "fixture-browser",
+      "command": "node node_modules/tsx/dist/cli.mjs tests/e2e/acceptance.ts",
+      "exitCode": 1,
+      "seconds": 3.92,
+      "log": "work\\final-fixture-browser.log"
+    }
+  ],
+  "total": 169,
+  "passed": 139,
+  "failed": 30,
+  "skipped": 0,
+  "suites": [
+    {
+      "file": "tests/integration/fixture-variants.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "fixed variant \u2014 sequential idempotency returns the same orderId for two sequential calls with the same session",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 sequential idempotency server state shows exactly one order after two same-session calls",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 sequential idempotency two distinct sessions produce two distinct orderIds",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 sequential idempotency repeated same-session calls across N repetitions always return the same orderId",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 concurrent idempotency concurrent requests with the same session all return the same orderId",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 concurrent idempotency after N concurrent same-session calls, server shows exactly one order",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 concurrent idempotency total charged equals exactly one unit price after concurrent same-session calls",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixed variant \u2014 concurrent idempotency concurrent different sessions each get distinct orderIds",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "vulnerable variant \u2014 duplicate-charge behavior two sequential calls with the same session produce two distinct orderIds",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "vulnerable variant \u2014 duplicate-charge behavior server orderCount exceeds 1 after two same-session calls in vulnerable mode",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "vulnerable variant \u2014 duplicate-charge behavior N concurrent same-session calls produce N distinct orderIds (property: all unique)",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "vulnerable variant \u2014 duplicate-charge behavior after N concurrent same-session calls, orderCount equals N",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "variant switch \u2014 reset fidelity switching from vulnerable to fixed clears all orders",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "variant switch \u2014 reset fidelity switching to fixed then calling the same session twice gives idempotent result",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "variant switch \u2014 reset fidelity switching back to vulnerable after fixed allows new duplicate inserts",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixture host enforcement rejects reset with wrong token",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "fixture host enforcement rejects checkout with invalid session string",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/mcp-product-schema.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real SDK stdio discovery of product MCP contracts publishes the same eleven tools with validated project scenario and environment inputs",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/mcp.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "MCP stdio server lists all eleven required tools",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "MCP stdio server tool schemas have additionalProperties: false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "MCP stdio server list_projects returns the authorized QuantumCart project",
+          "status": "failed",
+          "failureMessages": [
+            "McpError: MCP error -32603: fetch failed\n    at McpError.fromError (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js:2048:16)\n    at Client._onresponse (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:518:36)\n    at _transport.onmessage (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:238:22)\n    at StdioClientTransport.processReadBuffer (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:136:33)\n    at Socket.<anonymous> (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:93:26)\n    at Socket.emit (node:events:514:28)\n    at addChunk (node:internal/streams/readable:568:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)\n    at Readable.push (node:internal/streams/readable:399:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)"
+          ]
+        },
+        {
+          "name": "MCP stdio server generate_timelines enumerates without executing",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "MCP stdio server create_scenario creates an experiment",
+          "status": "failed",
+          "failureMessages": [
+            "McpError: MCP error -32603: fetch failed\n    at McpError.fromError (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js:2048:16)\n    at Client._onresponse (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:518:36)\n    at _transport.onmessage (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:238:22)\n    at StdioClientTransport.processReadBuffer (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:136:33)\n    at Socket.<anonymous> (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:93:26)\n    at Socket.emit (node:events:514:28)\n    at addChunk (node:internal/streams/readable:568:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)\n    at Readable.push (node:internal/streams/readable:399:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)"
+          ]
+        },
+        {
+          "name": "MCP stdio server get_experiment_status returns stored experiment data",
+          "status": "failed",
+          "failureMessages": [
+            "McpError: MCP error -32603: fetch failed\n    at McpError.fromError (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js:2048:16)\n    at Client._onresponse (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:518:36)\n    at _transport.onmessage (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js:238:22)\n    at StdioClientTransport.processReadBuffer (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:136:33)\n    at Socket.<anonymous> (file:///C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js:93:26)\n    at Socket.emit (node:events:514:28)\n    at addChunk (node:internal/streams/readable:568:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:519:3)\n    at Readable.push (node:internal/streams/readable:399:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)"
+          ]
+        },
+        {
+          "name": "MCP stdio server rejects invalid experimentId (non-UUID)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "MCP stdio server rejects extra unknown arguments to list_projects",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/redirects.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "browser redirect boundaries rejects an entire redirect chain before a second hop or external origin is contacted",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/security.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "resource and authorization boundaries rejects unsafe target schemes, credentials, aliases, metadata, and query origins",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "resource and authorization boundaries enforces retention and quota without removing unrelated files or protected evidence",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "resource and authorization boundaries rate limits mutations and rejects forged Hosts and origins before execution",
+          "status": "failed",
+          "failureMessages": [
+            "Error: connect EACCES 127.0.0.1:25500\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/services.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "loopback API and persistence returns authorized project and persists journey versions",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects unsafe experiment configuration {\"budget\":99}",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects unsafe experiment configuration {\"targetUrl\":\"https://example.com\"}",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects unsafe experiment configuration {\"seed\":-1}",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects unsafe experiment configuration {\"faults\":[\"shell-command\"]}",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects cross-origin mutation",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence rejects unsafe artifact references",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence requires the process-only fixture reset token",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence reports malformed JSON without internal paths",
+          "status": "failed",
+          "failureMessages": [
+            "TypeError: fetch failed"
+          ]
+        },
+        {
+          "name": "loopback API and persistence retains journey versions after closing and reopening the database",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/integration/workspaces.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "authenticated product boundaries through in-process HTTP creates real isolated accounts with empty persistent workspaces",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "authenticated product boundaries through in-process HTTP persists multiple projects and rejects forged identity and cross-owner access",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "authenticated product boundaries through in-process HTTP requires an administrator grant bound to an account ID before accepting targets",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "authenticated product boundaries through in-process HTTP authorizes actual WebSocket upgrades and filters frames by account and project",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "authenticated product boundaries through in-process HTTP rejects cross-owner access to an existing artifact and stale scenario revisions",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "authenticated product boundaries through in-process HTTP protects artifacts, reports, investigations, and session expiration",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/analysis.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "butterfly effect analysis contracts a failed timeline has a non-null failureSignature",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts a passed timeline has null failureSignature",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts an unrelated signature is detected as different",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts property: same faults always produce the same signature for the same snapshot",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts property: a reduced fault set has fewer faults than the original",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts analysis result schema contains expected fields",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts inconclusive status when no reproduction is found",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "butterfly effect analysis contracts no analysis attempt with an unrelated signature should count as reproduction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "timeline healing contracts resolved outcome: original failed, verification passed",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "timeline healing contracts persistent outcome: both fail with matching signature",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "timeline healing contracts healing session count fields sum to results length",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "timeline healing contracts a resolved result must have a verification experiment ID",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "timeline healing contracts property: outcome counts are consistent with result classifications",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant reproducibility property: same snapshot always yields the same result and signature",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "scenario execution limits property: generate never exceeds the configured budget",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "scenario execution limits property: depth 0 produces only the baseline",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/engine-cancellation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Engine cancellation \u2014 during browser startup cancels before any timeline starts; all timelines become cancelled",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Engine cancellation \u2014 during browser startup cancel() returns false for an unknown or already-finished experiment",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Engine cancellation \u2014 during active route delay (execute() in progress) in-flight timeline becomes inconclusive; subsequent queued timelines become cancelled",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Engine cancellation \u2014 90-second wall-clock timeout timeout fires the same abort path; experiment ends as cancelled with no queued timelines",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Engine cancellation \u2014 queue transitions guarantee no timeline is left queued after cancellation, regardless of which timeline was running",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Engine cancellation \u2014 queue transitions guarantee cancellation of a completed experiment is a no-op; timelines are immutable",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/engine.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "validated contracts accepts the built-in baseline",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects budget 0",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects budget -1",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects budget 13",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects budget Infinity",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects budget NaN",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects arbitrary target URLs and unknown fields",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects arbitrary JavaScript steps",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts rejects duplicate action IDs",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "validated contracts requires text assertions to contain expected text",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions provides four canonical definitions",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions every fault ID matches the enum",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions request-intercept faults target the checkout route",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions click-action fault targets the intervention point",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions latency fault documents its delay parameter",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "fault definitions fault parameter delayMs is within acceptable bounds",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "bounded scenarios prioritizes baseline, singles, then pairwise combinations",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "bounded scenarios bounds unique combinations and retains baseline",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "bounded scenarios deduplicates repeated candidate interventions",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "bounded scenarios normalizes intervention sets and nested object key order",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence never classifies missing observations as passed",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence detects duplicate orders independently of fault configuration",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence evaluates the order bound across generated observations",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence keeps unrelated invariant signatures distinct",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence ne operator: detects inequality correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence lt operator: detects strict less-than",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence gt operator: detects strict greater-than",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence exists operator: always passes when field is present",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence type mismatch returns ERROR for numeric operators",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence requires expected for non-exists operators",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence signature returns null when no invariants fail",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence property: signature is stable and deterministic",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "invariant evidence property: invariant schema validates all operator/path combinations",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/invariant-rules.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "DOM invariant schema accepts a valid dom invariant",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "DOM invariant schema text-contains without expected is still valid (optional)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "DOM invariant schema text-equals without expected is valid (optional)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "DOM invariant schema rejects an unknown domOperator",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "DOM invariant schema rejects a selector exceeding 200 chars",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "DOM invariant schema rejects extra unknown fields (strict)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Network invariant schema accepts a valid network invariant",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Network invariant schema accepts count operator with numeric expected",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Network invariant schema rejects an unknown networkOperator",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Network invariant schema rejects a pathPattern exceeding 100 chars",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Network invariant schema rejects extra unknown fields (strict)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema accepts a valid cross-field invariant",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema allows same leftPath and rightPath",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema accepts optional multiplier",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema rejects an unknown crossOperator",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema rejects an unknown snapshotPath",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "Cross-field invariant schema rejects extra unknown fields (strict)",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns PASS for present when observation exists and present is true",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns FAIL for present when present is false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns UNKNOWN when no matching observation exists",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns PASS for absent when present is false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns FAIL for absent when selector is present",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns PASS for visible when visible is true",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns FAIL for visible when visible is false",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns PASS for text-contains when text includes expected",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns FAIL for text-contains when text does not include expected",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns PASS for text-equals when text matches exactly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom returns FAIL for text-equals when text does not match",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateDom handles multiple rules across different selectors",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork no-errors returns PASS when all matching statuses are non-null",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork no-errors returns FAIL when a matching event has null status",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork no-errors ignores non-matching paths",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-eq returns PASS when count matches expected",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-eq returns FAIL when count does not match",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-gte returns PASS when count meets threshold",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-lte returns PASS when count is at or below limit",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-lte returns FAIL when count exceeds limit",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork request-count-eq returns ERROR when expected is undefined",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork any-status-eq returns PASS when a matching event has the expected status",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork any-status-eq returns FAIL when no matching event has the expected status",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateNetwork empty pathPattern matches all events",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns UNKNOWN when snapshot is undefined",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns PASS when the relationship holds",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns FAIL when the relationship does not hold",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField applies multiplier to right operand",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns ERROR for boolean fields",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns PASS for eq when both sides are equal",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns PASS for ne when sides differ",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns PASS for lt",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "evaluateCrossField returns FAIL for lt when left equals right",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "cross-field property: evaluateCrossField returns PASS iff relationship holds property: gte relationship reflects numeric comparison",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "cross-field property: evaluateCrossField returns PASS iff relationship holds property: multiplier scales right operand correctly",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "cross-field property: evaluateCrossField returns PASS iff relationship holds property: all six operators produce PASS iff the numeric relationship holds",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/investigation-execution.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real orchestrator with deterministic unit-model runner executes requested fault subsets and immutable source journey, never a budget-one baseline",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "real orchestrator with deterministic unit-model runner reduces a larger failing set through partitions",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "real orchestrator with deterministic unit-model runner uses complements when the trigger spans partitions",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "real orchestrator with deterministic unit-model runner cannot certify local minimality when the budget only confirms reproduction",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "real orchestrator with deterministic unit-model runner rejects unrelated failures as reproduction or evidence of passing removals",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "real orchestrator with deterministic unit-model runner heals the actual original combination and detects persistent failures",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "ordered evidence comparison finds the earliest observed state/network divergence by action ID",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "ordered evidence comparison does not assert an earliest divergence with missing or reordered evidence",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/workspace-data.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "product persistence and authorization primitives without network migrates without assigning legacy fixture evidence to a newly registered account",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network persists independent projects, environments, scenarios, and account ownership across restart",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network hashes sessions, enforces expiry/revocation, and encrypts persisted integration credentials",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network never authorizes a target by a self-asserted email or another account ID",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network blocks private IPv4 space under property-based sampling",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network evaluates actual structured observations and leaves absent adapter values UNKNOWN",
+          "status": "passed",
+          "failureMessages": []
+        },
+        {
+          "name": "product persistence and authorization primitives without network rejects third-party cookie domains without persisting credentials in evidence",
+          "status": "passed",
+          "failureMessages": []
+        }
+      ]
+    }
+  ],
+  "scope": "Actual local tests. In-process HTTP/WS uses Node parsers and application handlers, not live TCP/DNS/TLS. Browser acceptance remains blocked."
+}

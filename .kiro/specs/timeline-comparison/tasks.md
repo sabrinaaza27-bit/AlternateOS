@@ -12,6 +12,11 @@ Continue the existing implementation. Original task descriptions and completion 
 - [x] 4. Run typecheck, lint, unit/property/integration tests, production build, and relevant browser acceptance; fix actual failures.
 - [x] 5. Update DEVELOPMENT_STATUS.md and KIRO_USAGE.md with real artifact references and limitations.
 
+
+### Product extension — Codex, 4 December 2026
+
+- [ ] 6. Verify actual generic per-action observations and evidence-based comparison through the authenticated multi-project workspace.
+
 ## Task Dependency Graph
 
 ```json
@@ -44,11 +49,19 @@ Continue the existing implementation. Original task descriptions and completion 
     {
       "id": 4,
       "tasks": [
+        "6"
+      ]
+    },
+    {
+      "id": 5,
+      "tasks": [
         "1"
       ]
     }
   ]
 }
+
+
 ```
 
 ## Notes
@@ -60,3 +73,5 @@ Codex local completion (1 December 2026): technical implementation and verificat
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
 
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
+
+Product evidence and limits: docs/submission/PRODUCT_REPORT.md and docs/experiments/PRODUCT_VERIFICATION.md. Earlier checked tasks describe historical verified scope, not a new browser acceptance claim. Product work is Codex work; genuine Kiro metadata and requirements remain unchanged.

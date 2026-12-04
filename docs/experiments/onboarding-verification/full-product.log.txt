@@ -1,0 +1,8 @@
+npm warn Unknown project config "manage-package-manager-versions". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> alternateos@0.1.0 test:e2e:product
+> tsx tests/e2e/product-acceptance.ts
+
+{"event":"browser.requestfailed","path":"/api/artifacts/502973e7-c76b-458b-b735-baae688948c4-t00/screenshot.png","error":"net::ERR_ABORTED"}
+{"checks":15,"transport":"Live loopback HTTP","projectA":"c15a7b5a-4d14-482a-a014-5727413dcb56","projectB":"bdee9bb1-d7bb-4a0a-af61-2e902e048f5f","analysis":"locally-minimal","healing":1,"persistent":1,"errors":[]}

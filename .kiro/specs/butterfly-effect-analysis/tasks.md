@@ -15,6 +15,11 @@ Continue the existing implementation. Original task descriptions and completion 
 - [x] 7. Add Butterfly Analysis UI panel (investigation view, evidence matrix).
 - [x] 8. Run actual QuantumCart browser evidence through the minimizer and record result.
 
+
+### Product extension — Codex, 4 December 2026
+
+- [ ] 9. Verify the existing bounded minimizer on an observed non-QuantumCart product failure with exact-signature browser reproduction.
+
 ## Task Dependency Graph
 
 ```json
@@ -67,9 +72,16 @@ Continue the existing implementation. Original task descriptions and completion 
       "tasks": [
         "5"
       ]
+    },
+    {
+      "id": 8,
+      "tasks": [
+        "9"
+      ]
     }
   ]
 }
+
 ```
 
 ## Notes
@@ -81,3 +93,5 @@ Codex local completion (1 December 2026): technical implementation and verificat
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
 
 Wave order follows implementation → evidence → final verification/documentation. Literal future Kiro reviews are nonblocking follow-up waves; task identifiers and descriptions remain unchanged.
+
+Product evidence and limits: docs/submission/PRODUCT_REPORT.md and docs/experiments/PRODUCT_VERIFICATION.md. Earlier checked tasks describe historical verified scope, not a new browser acceptance claim. Product work is Codex work; genuine Kiro metadata and requirements remain unchanged.

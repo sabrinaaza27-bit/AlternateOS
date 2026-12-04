@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-04T15:14:13.340Z",
+  "mode": "frontend-only",
+  "browser": "159.0.8154.6",
+  "checks": [
+    "root and direct app/auth routes clearly show frontend-only availability without account forms",
+    "deployment status navigation performs real in-page navigation",
+    "actual desktop/mobile screenshots and zero horizontal overflow at 390px",
+    "no API/WebSocket requests, no page errors, no credentials or experiment targets collected",
+    "unimplemented Google callback remains unavailable, not a simulated successful login"
+  ],
+  "pageErrors": [],
+  "apiRequests": [],
+  "limitations": [
+    "Local static-server browser verification; remote deployment verification is recorded separately.",
+    "Google authentication, database and experiment worker are not deployed."
+  ]
+}

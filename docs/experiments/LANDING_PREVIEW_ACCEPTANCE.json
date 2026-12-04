@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-04T17:32:12.006Z",
+  "browser": "159.0.8154.6",
+  "status": "passed",
+  "mode": "frontend-preview",
+  "checks": [
+    "real product landing loads with one accessible headline; workspace code is not requested",
+    "initial desktop layout shift remains within 0.1; optional animation and product assets load separately",
+    "keyboard skip link focuses main content and every section navigation anchor exists",
+    "real wheel input scrolls normally with Lenis; no pinned scroll trap",
+    "all six scroll-driven investigation stages update the existing illustration in order",
+    "all four illustrative combinations, explicit disclosure, fix illustration, reset and accessible pressed states",
+    "educational interactions never execute experiments or create fake evidence",
+    "native keyboard toggles work; pause destroys Lenis and optional animation resources; resume restores motion",
+    "all six native FAQ disclosures open and close",
+    "desktop 1500, tablet 820, mobile 390 and small mobile 320 layouts have zero horizontal overflow",
+    "actual historical workspace capture loads with intrinsic dimensions and honest provenance",
+    "frontend preview Launch App opens an honest unavailable state, with no credential forms or API calls",
+    "reduced-motion mobile loads no motion chunk, no Lenis and a complete static visual",
+    "JavaScript-disabled visitors receive readable native fallback content"
+  ],
+  "pageErrors": [],
+  "postNavigationMetrics": {
+    "domNodes": 40,
+    "navigation": [
+      {
+        "duration": 69.5
+      }
+    ]
+  },
+  "initialPerformance": {
+    "cls": 0,
+    "longTasks": 3,
+    "maxLongTaskMs": 76
+  },
+  "limitations": [
+    "Local loopback browser verification only. No deployment was performed.",
+    "No public database or worker was activated. Performance timing is local observation, not a field score."
+  ]
+}

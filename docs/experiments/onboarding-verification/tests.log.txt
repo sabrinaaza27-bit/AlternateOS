@@ -1,0 +1,51 @@
+
+ RUN  v5.1.2 C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos
+
+ ✓ tests/unit/engine.test.ts (33 tests) 286ms
+ ✓ tests/integration/fixture-variants.test.ts (17 tests) 1244ms
+   ✓ fixed variant — sequential idempotency (4)
+     ✓ returns the same orderId for two sequential calls with the same session 361ms
+ ✓ tests/unit/engine-cancellation.test.ts (6 tests) 190ms
+ ✓ tests/unit/workspace-data.test.ts (7 tests) 2341ms
+   ✓ product persistence and authorization primitives without network (7)
+     ✓ hashes sessions, enforces expiry/revocation, and encrypts persisted integration credentials 1648ms
+ ✓ tests/unit/analysis.test.ts (16 tests) 168ms
+ ✓ tests/integration/redirects.test.ts (1 test) 1935ms
+   ✓ browser redirect boundaries (1)
+     ✓ rejects an entire redirect chain before a second hop or external origin is contacted 1915ms
+ ✓ tests/integration/security.test.ts (3 tests) 896ms
+   ✓ resource and authorization boundaries (3)
+     ✓ rate limits mutations and rejects forged Hosts and origins before execution 812ms
+ ✓ tests/unit/invariant-rules.test.ts (53 tests) 106ms
+ ✓ tests/integration/services.test.ts (10 tests) 1434ms
+   ✓ loopback API and persistence (10)
+     ✓ retains journey versions after closing and reopening the database 520ms
+ ✓ tests/integration/workspaces.test.ts (6 tests) 2019ms
+   ✓ authenticated product boundaries through in-process HTTP (6)
+     ✓ creates real isolated accounts with empty persistent workspaces 1205ms
+ ✓ tests/integration/mcp-product-schema.test.ts (1 test) 3506ms
+   ✓ real SDK stdio discovery of product MCP contracts (1)
+     ✓ publishes the same eleven tools with validated project scenario and environment inputs 3496ms
+ ✓ tests/unit/investigation-execution.test.ts (8 tests) 3749ms
+   ✓ real orchestrator with deterministic unit-model runner (6)
+     ✓ executes requested fault subsets and immutable source journey, never a budget-one baseline 684ms
+     ✓ reduces a larger failing set through partitions 772ms
+     ✓ uses complements when the trigger spans partitions 889ms
+     ✓ cannot certify local minimality when the budget only confirms reproduction 619ms
+     ✓ rejects unrelated failures as reproduction or evidence of passing removals 459ms
+     ✓ heals the actual original combination and detects persistent failures 319ms
+[alternateos-mcp] Server started. Waiting for requests.
+ ✓ tests/integration/onboarding.test.ts (8 tests) 4443ms
+   ✓ guided project onboarding through actual HTTP handlers and persistence (8)
+     ✓ scopes requests to the account and allows approval only from the local operator 1407ms
+     ✓ does not treat administrator inspection of the live database as an application restart 1165ms
+ ✓ tests/integration/mcp.test.ts (8 tests) 3776ms
+   ✓ MCP stdio server (8)
+     ✓ get_experiment_status returns stored experiment data 363ms
+
+ Test Files  14 passed (14)
+      Tests  177 passed (177)
+   Start at  14:43:15
+   Duration  9.25s (import 51%, tests 45%, transform 3%, worker 1%)
+
+JSON report written to C:/Users/sabri/Documents/Codex/2026-11-29/files-pasted-by-the-user-1/outputs/alternateos/work/onboarding-tests.json

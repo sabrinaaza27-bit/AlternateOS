@@ -1,4 +1,5 @@
-﻿import { createHash } from 'node:crypto';
+import type { BrowserRule, BrowserState } from '../../shared-types/src/product.ts';
+import { createHash } from 'node:crypto';
 import type { CrossFieldInvariant, DomInvariant, Invariant, InvariantResult, NetworkEvent, NetworkInvariant, Snapshot } from '../../shared-types/src/index.ts';
 
 export interface DomObservation {
@@ -44,10 +45,10 @@ export function evaluate(invariants: Invariant[], snapshot?: Snapshot): Invarian
 }
 
 /** Returns a short hash of the sorted IDs of all FAIL results, or null when none failed. */
-export function signature(results: InvariantResult[]): string | null {
+export function signature(results: InvariantResult[], context?: string): string | null {
   const failures = results.filter(r => r.status === 'FAIL').map(r => r.id).sort();
   return failures.length
-    ? createHash('sha256').update(failures.join('|')).digest('hex').slice(0, 12)
+    ? createHash('sha256').update(context ? `${context}|${failures.join('|')}` : failures.join('|')).digest('hex').slice(0, 12)
     : null;
 }
 
@@ -134,3 +135,17 @@ export function evaluateCrossField(rules: CrossFieldInvariant[], snapshot?: Snap
   });
 }
 
+
+/** Generic observations reuse the existing DOM/network evaluators and failure signature. */
+export function evaluateBrowser(rules:BrowserRule[], state:BrowserState|undefined, network:NetworkEvent[]):InvariantResult[]{
+  return rules.flatMap<InvariantResult>(rule=>{
+    if(rule.ruleType==='dom'){const observation=state?.dom.find(o=>o.selector===rule.selector);return evaluateDom([rule],state?.dom??[]).map(result=>({...result,expected:rule.expected??(rule.domOperator==='absent'?false:true),observed:rule.domOperator.startsWith('text-')?observation?.text:rule.domOperator==='visible'?observation?.visible:observation?.present}));}
+    if(rule.ruleType==='network'){const matches=network.filter(e=>!rule.pathPattern||e.path.includes(rule.pathPattern));const observed=rule.networkOperator.startsWith('request-count')?matches.length:rule.networkOperator==='no-errors'?matches.filter(e=>e.status===null).length:matches.map(e=>e.status??'error').sort().join(',');return evaluateNetwork([rule],network).map(result=>({...result,expected:rule.expected,observed}));}
+    const observed=rule.ruleType==='url'?state?.url:rule.ruleType==='console'?state?.consoleErrorCount:state?.values[rule.path];
+    const base={id:rule.id,name:rule.name,severity:rule.severity,expected:rule.expected,observed};
+    if(observed===undefined)return [{...base,status:'UNKNOWN' as const}];
+    let pass=false;
+    switch(rule.operator){case 'exists':pass=observed!==null;break;case 'eq':pass=observed===rule.expected;break;case 'ne':pass=observed!==rule.expected;break;case 'contains':pass=typeof observed==='string'&&typeof rule.expected==='string'&&observed.includes(rule.expected);break;case 'lte':case 'gte':if(typeof observed!=='number'||typeof rule.expected!=='number')return [{...base,status:'ERROR' as const}];pass=rule.operator==='lte'?observed<=rule.expected:observed>=rule.expected;}
+    return [{...base,status:pass?'PASS' as const:'FAIL' as const}];
+  });
+}

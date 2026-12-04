@@ -1,27 +1,27 @@
+import type { Environment } from '../../shared-types/src/product.ts';
 import { randomUUID } from 'node:crypto';
 import type { AnalysisAttempt, ButterflyAnalysis, Experiment, Fault, HealingSession, RegressionResult, Timeline, TimelineOutcome } from '../../shared-types/src/index.ts';
 import { Engine } from '../../core-engine/src/index.ts';
 
 /** Shared replay path: budget-one exploration would always execute the baseline. */
-function executeConfiguration(engine: Engine, source: Experiment, original: Timeline, faults: Fault[], variant: 'vulnerable' | 'fixed', signal?: AbortSignal): Promise<Experiment> {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) { reject(new Error('Investigation cancelled')); return; }
-    let experiment: Experiment;
-    try { experiment = engine.create({ ...source.config, variant, budget: 1, faults }, { source: { ...original, faults }, experiment: source }); }
-    catch (error) { reject(error); return; }
-    const cleanup = () => { engine.off('update', update); signal?.removeEventListener('abort', abort); };
-    const finish = () => {
-      const record = engine.store.get(experiment.id);
-      if (record && !['queued', 'running'].includes(record.status)) { cleanup(); resolve(record); }
+async function executeConfiguration(engine:Engine,source:Experiment,original:Timeline,faults:Fault[],variant:'vulnerable'|'fixed',signal?:AbortSignal):Promise<Experiment>{
+  signal?.throwIfAborted();
+  const experiment=await engine.create({...source.config,variant,budget:1,faults},{source:{...original,faults},experiment:source});
+  return new Promise((resolve,reject)=>{
+    let settled=false;
+    const cleanup=()=>{engine.off('update',update);signal?.removeEventListener('abort',abort);};
+    const fail=(error:unknown)=>{if(!settled){settled=true;cleanup();reject(error);}};
+    const finish=async()=>{
+      try{const record=await engine.store.get(experiment.id);if(!record)throw new Error('Execution record is unavailable.');if(!settled&&!['queued','running'].includes(record.status)){settled=true;cleanup();resolve(record);}}
+      catch(error){fail(error);}
     };
-    const update = (event: { experimentId: string }) => { if (event.experimentId === experiment.id) finish(); };
-    const abort = () => { engine.cancel(experiment.id); finish(); };
-    engine.on('update', update);
-    signal?.addEventListener('abort', abort, { once: true });
-    if (signal?.aborted) abort();
-    finish();
+    const update=(event:{experimentId:string})=>{if(event.experimentId===experiment.id)void finish();};
+    const abort=()=>{void engine.cancel(experiment.id).then(finish).catch(fail);};
+    engine.on('update',update);signal?.addEventListener('abort',abort,{once:true});
+    if(signal?.aborted)abort();else void finish();
   });
 }
+
 const same = (a: Fault[], b: Fault[]) => [...a].sort().join('|') === [...b].sort().join('|');
 
 /** Partition/complement ddmin followed by one-removal verification, always on saved source contracts. */
@@ -98,12 +98,14 @@ export class TimelineHealer {
     targetTimelineIds: string[],
     variant: 'vulnerable' | 'fixed',
     signal?: AbortSignal,
+    environment?: Environment,
   ): Promise<HealingSession> {
     if (new Set(targetTimelineIds).size !== targetTimelineIds.length || targetTimelineIds.some(id => !sourceExperiment.timelines.some(t => t.id === id))) throw new Error('Unknown or repeated verification timeline.');
     const id = randomUUID();
     const session: HealingSession = {
       id,
       sourceExperimentId: sourceExperiment.id,
+      environment,
       targetTimelineIds,
       variant,
       results: [],
@@ -122,7 +124,7 @@ export class TimelineHealer {
         const original = sourceExperiment.timelines.find(t => t.id === timelineId);
         if (!original || !['failed', 'passed', 'inconclusive'].includes(original.status)) continue;
 
-        const experiment = await executeConfiguration(this.engine, sourceExperiment, original, original.faults, variant, signal);
+        const experiment = await executeConfiguration(this.engine, environment ? { ...sourceExperiment, environment } : sourceExperiment, original, original.faults, variant, signal);
         const verificationTimeline = experiment.timelines[0];
         if (!verificationTimeline) continue;
 

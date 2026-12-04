@@ -3,6 +3,10 @@ apps/web/dist/
 data/
 artifacts/
 .env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
 coverage/
 work/
 *.log

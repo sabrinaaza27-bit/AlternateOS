@@ -130,3 +130,7 @@ Status: draft prepared by Codex; revised by Kiro (acp-client, 29 November 2026) 
 ## Preservation constraint
 
 All future implementation work SHALL preserve the existing serial execution guarantee, immutable evidence records, strict Zod schema validation, and the loopback security boundary. No LLM is required or used in the orchestration path.
+
+## Product extension boundary — 4 December 2026
+
+The existing implementation is extended in place for authenticated personal workspaces, independent projects and administrator-approved application targets. Preserve original IDs, requirements, design decisions and historical evidence. This specification’s added product tasks are owned by Codex; actual generic browser/integration acceptance remains pending where unchecked. Shared architecture/security/acceptance contracts and known infrastructure limits are documented in docs/architecture/ARCHITECTURE.md and docs/submission/PRODUCT_REPORT.md. No Kiro execution or metadata is fabricated.

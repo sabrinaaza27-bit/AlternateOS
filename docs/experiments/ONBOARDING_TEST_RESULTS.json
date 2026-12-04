@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-04",
+  "author": "Codex",
+  "commands": [
+    {
+      "check": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "work/onboarding-final-typecheck.log",
+      "note": "Actual final successful rerun after shared-focus and invariant-count presentation changes; duration not separately measured."
+    },
+    {
+      "check": "lint",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "log": "work/onboarding-final-lint.log",
+      "note": "Actual final successful rerun after shared-focus and invariant-count presentation changes; duration not separately measured."
+    },
+    {
+      "check": "tests",
+      "command": "node node_modules/vitest/vitest.mjs run --reporter=default --reporter=json --outputFile.json=work/onboarding-tests.json",
+      "exitCode": 0,
+      "seconds": 10.66,
+      "log": "work/onboarding-final-tests.log"
+    },
+    {
+      "check": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": "work/onboarding-final-build.log",
+      "note": "Actual final successful rerun after shared-focus and invariant-count presentation changes; duration not separately measured."
+    },
+    {
+      "check": "browser",
+      "command": "npm run test:e2e:onboarding",
+      "exitCode": 0,
+      "log": "work/onboarding-final-browser.log",
+      "note": "Passed after shared dialog-focus repair; nine checks, zero page errors. This entry records the actual later focused rerun, not the initial failed focus assertion."
+    }
+  ],
+  "tests": {
+    "total": 177,
+    "passed": 177,
+    "failed": 0,
+    "files": 14,
+    "fileResults": [
+      {
+        "file": "tests/unit/analysis.test.ts",
+        "status": "passed",
+        "assertions": 16
+      },
+      {
+        "file": "tests/unit/engine-cancellation.test.ts",
+        "status": "passed",
+        "assertions": 6
+      },
+      {
+        "file": "tests/unit/engine.test.ts",
+        "status": "passed",
+        "assertions": 33
+      },
+      {
+        "file": "tests/unit/invariant-rules.test.ts",
+        "status": "passed",
+        "assertions": 53
+      },
+      {
+        "file": "tests/unit/investigation-execution.test.ts",
+        "status": "passed",
+        "assertions": 8
+      },
+      {
+        "file": "tests/unit/workspace-data.test.ts",
+        "status": "passed",
+        "assertions": 7
+      },
+      {
+        "file": "tests/integration/fixture-variants.test.ts",
+        "status": "passed",
+        "assertions": 17
+      },
+      {
+        "file": "tests/integration/mcp-product-schema.test.ts",
+        "status": "passed",
+        "assertions": 1
+      },
+      {
+        "file": "tests/integration/mcp.test.ts",
+        "status": "passed",
+        "assertions": 8
+      },
+      {
+        "file": "tests/integration/onboarding.test.ts",
+        "status": "passed",
+        "assertions": 8
+      },
+      {
+        "file": "tests/integration/redirects.test.ts",
+        "status": "passed",
+        "assertions": 1
+      },
+      {
+        "file": "tests/integration/security.test.ts",
+        "status": "passed",
+        "assertions": 3
+      },
+      {
+        "file": "tests/integration/services.test.ts",
+        "status": "passed",
+        "assertions": 10
+      },
+      {
+        "file": "tests/integration/workspaces.test.ts",
+        "status": "passed",
+        "assertions": 6
+      }
+    ]
+  },
+  "onboardingBrowser": {
+    "checks": 9,
+    "browser": "159.0.8154.6",
+    "transport": "loopback HTTP",
+    "pageErrors": []
+  },
+  "productBrowser": {
+    "checks": 15,
+    "browser": "159.0.8154.6",
+    "transport": "Live loopback HTTP"
+  },
+  "metadata": {
+    ".kiro\\specs\\alternateos-foundation\\tasks.meta.json": {
+      "before": "b2d558e3e8155371bba3e43fd114588f8ce09bb679044b08611dc539401499dc",
+      "after": "b2d558e3e8155371bba3e43fd114588f8ce09bb679044b08611dc539401499dc"
+    },
+    ".kiro\\specs\\invariant-engine\\tasks.meta.json": {
+      "before": "6d00a5c0e789a1356b69253bbd41b8145e7174c8375d75659063cb28f502e0f2",
+      "after": "6d00a5c0e789a1356b69253bbd41b8145e7174c8375d75659063cb28f502e0f2"
+    },
+    ".kiro\\specs\\multiverse-engine\\tasks.meta.json": {
+      "before": "f4f295ef8d8b211f54b778034a69fb5ad30f7490fd23ff8c9556e4b55d23b5a6",
+      "after": "f4f295ef8d8b211f54b778034a69fb5ad30f7490fd23ff8c9556e4b55d23b5a6"
+    },
+    ".kiro\\specs\\quantumcart-demo\\tasks.meta.json": {
+      "before": "936573353a0ef06e8457ec42912e653ee19d2c524badd383d302117048490f62",
+      "after": "936573353a0ef06e8457ec42912e653ee19d2c524badd383d302117048490f62"
+    },
+    ".kiro\\specs\\timeline-healing\\tasks.meta.json": {
+      "before": "1ef3ab9474864f0aee5af0d0a4bdbc22f3ae2a4c82c8e7837d878717e95a8d39",
+      "after": "1ef3ab9474864f0aee5af0d0a4bdbc22f3ae2a4c82c8e7837d878717e95a8d39"
+    }
+  },
+  "limitations": [
+    "Live GitHub App authorization requires owner configuration.",
+    "Upload execution unavailable.",
+    "No configured owner demonstration was exercised.",
+    "Internal loopback regression targets are not independent production deployments.",
+    "Public worker/egress/resource deployment readiness is not established."
+  ],
+  "screenshots": [
+    {
+      "file": "docs/screenshots/onboarding-authorization-desktop.png",
+      "width": 1500,
+      "height": 1050,
+      "sha256": "86b9a935ab4571c9877179f534461956da46c9d7a470cf8f0d59cd64cae94ea1"
+    },
+    {
+      "file": "docs/screenshots/onboarding-empty-desktop.png",
+      "width": 1500,
+      "height": 1050,
+      "sha256": "7a40ab42abf03a5ea7b29a143ca245eecde930ddb783dd4d574deba454595911"
+    },
+    {
+      "file": "docs/screenshots/onboarding-empty-mobile.png",
+      "width": 390,
+      "height": 1449,
+      "sha256": "b81500a4dc94ab5ee299441ad0e22f8d319410127c0c37cde012d339d92ee232"
+    },
+    {
+      "file": "docs/screenshots/onboarding-methods-mobile.png",
+      "width": 390,
+      "height": 1449,
+      "sha256": "ecd17c32c5808e202cedd9d2a1782935f95bfb462705b475e9177286cc089cdb"
+    },
+    {
+      "file": "docs/screenshots/onboarding-projects-desktop.png",
+      "width": 1500,
+      "height": 1074,
+      "sha256": "cacfa272935496b4adbc668712f41cc791e2696dcd00f8ef63bea8a7ced450c7"
+    },
+    {
+      "file": "docs/screenshots/onboarding-projects-mobile.png",
+      "width": 390,
+      "height": 1869,
+      "sha256": "f61fcde91492aa28423166b2a38c473539007fd20fd84eac94ce0293ef02e7e9"
+    }
+  ]
+}
